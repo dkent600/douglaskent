@@ -95,8 +95,8 @@ interface Citizenship {
  *
  * `sameAs` is the highest-value property on this page: several other people share the
  * name, and this is what tells a machine reader that the site, the LinkedIn profile and
- * the GitHub account are one entity. The mailto is not a profile, and the website entry is
- * already `url`, so neither belongs here.
+ * the GitHub account are one entity. The website entry is already `url`, so it does not
+ * belong here.
  */
 const SAME_AS_NETWORKS = new Set(["LinkedIn", "GitHub"]);
 

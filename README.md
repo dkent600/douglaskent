@@ -156,9 +156,9 @@ Order matters. The `resume.json` line runs while the local directory is still th
 the same reason -- unlike `robots.txt`, it does not live in `public/` and so never reaches `dist/`.
 
 `/resume.json` publishes `src/static/resume.json` **verbatim**. It is the source file, not a filtered
-export: every field is public, including `basics.email`, `resumeFeedbackEmail`, both phone numbers and
-the street address, and every skill flagged `hide`. The JSON-LD block in `index.html` is the opposite --
-derived, and deliberately carrying no contact details.
+export: every field is public, including `basics.email`, both phone numbers and the street address,
+and every skill flagged `hide`. The JSON-LD block in `index.html` is the opposite -- derived, and
+deliberately carrying no contact details.
 
 FTP uploads but never deletes, so a file dropped from the script stays on the server until it is removed
 by hand. `base.css` is one: it was deployed separately before it was bundled.

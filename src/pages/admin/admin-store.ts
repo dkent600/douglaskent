@@ -80,7 +80,6 @@ export interface IEditableBasics {
   label?: string;
   image?: string;
   email?: string;
-  resumeFeedbackEmail?: string;
   phone?: string;
   phone2?: string;
   website?: string;
@@ -460,13 +459,8 @@ export class AdminStore {
     if (!basics.name.trim()) {
       issues.push({ level: "error", message: "Basics: name is required -- it is the resume's heading" });
     }
-    for (const [field, value] of [
-      ["email", basics.email],
-      ["resumeFeedbackEmail", basics.resumeFeedbackEmail],
-    ] as const) {
-      if (value && !EMAIL.test(value.trim())) {
-        issues.push({ level: "warning", message: `Basics: ${field} does not look like an address ("${value}")` });
-      }
+    if (basics.email && !EMAIL.test(basics.email.trim())) {
+      issues.push({ level: "warning", message: `Basics: email does not look like an address ("${basics.email}")` });
     }
     if (basics.website && !/^https?:\/\//i.test(basics.website.trim())) {
       issues.push({ level: "warning", message: `Basics: website has no http(s):// prefix, so it will be read as a relative link ("${basics.website}")` });

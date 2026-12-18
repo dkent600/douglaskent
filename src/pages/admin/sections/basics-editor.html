@@ -28,9 +28,6 @@
       <label>Email
         <input type="email" value.bind="store.basics.email & debounce:150" input.trigger="store.touch()">
       </label>
-      <label>Feedback email
-        <input type="email" value.bind="store.basics.resumeFeedbackEmail & debounce:150" input.trigger="store.touch()">
-      </label>
       <label>Phone
         <input type="text" value.bind="store.basics.phone & debounce:150" input.trigger="store.touch()">
       </label>
@@ -96,7 +93,8 @@
   <section class="sub">
     <h4>Profiles <span class="hint">the links listed under &ldquo;Contact&rdquo;</span></h4>
     <p class="hint">
-      Order here is the order they are listed in. The icon is a Font Awesome class, for
+      Order here is the order they are listed in, after the email link, which is made from
+      the Email field above and needs no entry here. The icon is a Font Awesome class, for
       example <code>fa-brands fa-github</code>.
     </p>
 
@@ -110,7 +108,7 @@
             <label>Icon
               <input type="text" placeholder="fa-brands fa-github" value.bind="profile.icon & debounce:150" input.trigger="store.touch()">
             </label>
-            <label class="wide">Url <span class="hint">a full url, or <code>mailto:</code></span>
+            <label class="wide">Url <span class="hint">a full url</span>
               <input type="text" value.bind="profile.url & debounce:150" input.trigger="store.touch()">
             </label>
           </div>

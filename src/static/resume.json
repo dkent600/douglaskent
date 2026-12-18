@@ -8,7 +8,6 @@
     "bio": "Douglas Kent is an applied AI and blockchain software engineer who builds products end to end. His recent work is AI-native applications in which language models do the core work, built to be reliable on top of subjective human input and non-deterministic models. He takes projects across all their dimensions: the people they serve, the context they have to work in, their design and architecture, the build, and the proof that they work. He has been building software professionally since 1985, several times as a startup's first software or front-end engineer.",
     "image": "https://www.douglaskent.com/og-preview.png",
     "email": "resume@douglaskent.com",
-    "resumeFeedbackEmail": "resume-feedback@douglaskent.com",
     "phone": "+1 (512) 402-8735 (US)",
     "phone2": "+506 8591-5302 (CR)",
     "website": "https://www.douglaskent.com",
@@ -29,11 +28,6 @@
       "countryName": "Costa Rica"
     },
     "profiles": [
-      {
-        "network": "Email",
-        "url": "mailto:resume@douglaskent.com",
-        "icon": "fa-regular fa-envelope"
-      },
       {
         "network": "Website",
         "url": "https://www.douglaskent.com",
