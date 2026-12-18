@@ -272,7 +272,7 @@ Modeled on the practice of an existing DEI consultancy.
 Highlights:
 - Scoped, designed, and built in TypeScript - Aurelia 2 web application over a
   Fastify/Node service - with sole authority over every architectural
-  decision; 129 tests green across backend and frontend (at this writing)
+  decision; 129 evals green across backend and frontend (at this writing)
 - Ran a hybrid human/AI development process: delegated implementation to a
   coding agent, routed design decisions through an independent review model,
   and adjudicated every conflict personally
@@ -287,23 +287,23 @@ Highlights:
   by a purpose-built synthetic evaluation dataset
 - Made a non-deterministic system testable: captured real model responses once
   and replayed them, so runs became reproducible and far cheaper
-- Designed test data that measured failure in both directions - what the
+- Designed eval data that measured failure in both directions - what the
   pipeline missed and what it invented - rather than only rewarding recall
 - Built confidentiality controls with a human in the loop: no finding reaches
   client-facing output without explicit approval, and automated
-  de-identification holds for review anything it misses - with the client-safe
-  boundary enforced by the package structure, so the human-review interface is
-  structurally incapable of holding internal findings
+  de-identification retains to be reviewed anything it misses - with the
+  client-safe boundary enforced by the package structure, so the human-review
+  interface is structurally incapable of holding internal findings
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
 Development, TypeScript, Large Language Models (LLMs), LLM Pipeline
-Architecture, LLM Evaluation, LLM Orchestration, Non-Deterministic System
-Testing, Human-in-the-Loop Design, Prompt Engineering, De-identification,
-Responsible AI, Synthetic Data Generation, Claude Code for VS Code, Claude.ai
-(LLM), ChatGPT (LLM), GitHub Copilot, Aurelia 2, Domain Modeling, LLM APIs,
-Requirements Analysis, Fastify, TailWind CSS, Axios, Node.js, Awilix, Vite,
-HTML, Visual Studio Code, Vitest, NPM
+Architecture, LLM Evaluation, LLM Orchestration, Human-in-the-Loop Design,
+Prompt Engineering, De-identification, Responsible AI, Synthetic Data
+Generation, Claude Code for VS Code, Claude.ai (LLM), ChatGPT (LLM), GitHub
+Copilot, Aurelia 2, Domain Modeling, LLM APIs, Requirements Analysis, Fastify,
+TailWind CSS, Axios, Node.js, Awilix, Vite, HTML, Visual Studio Code, Vitest,
+NPM, Non-Deterministic System Validation
 
 
 Applied Blockchain Software Engineer & Architect
