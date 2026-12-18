@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 import type { Plugin } from "vite";
 
-import { isOpenEnded, plainText, resumeLastUpdated } from "./resume-content";
+import { isOpenEnded, plainText, resumeLastUpdated, siteRoot } from "./resume-content";
 import { stripHtml } from "./resume-text";
 import { SUMMARY_KEYS } from "./src/stores/resume-store";
 
@@ -43,21 +43,21 @@ const OUTPUT_PATH = "src/static/resume-json-ld.json";
 const OCCUPATION_CODE = "15-1252.00";
 
 /**
- * The `@id` values every reference in the graph is resolved against.
+ * The addresses the page and the Person are known by, built from the site root.
  *
  * Absolute, never bare fragments. The same block is served on four routes and again as a
  * standalone file at a fifth URL; a relative `#douglas-kent` resolves against whatever
  * document it is read from, so the five copies would describe five different people. The
- * origin matches `resume-head-plugin.ts`, which publishes the apex as canonical.
+ * root is the one `resume-head-plugin.ts` builds the canonical link from.
  *
  * These are identifiers, not addresses -- nothing needs to be fetchable at the fragment.
- * The Person and the page get constants; every other node is identified by a URL that is
+ * The Person and the page are identified here; every other node is identified by a URL that is
  * already in `resume.json`, so no identifier is ever slugged, parsed or invented here.
  */
-const SITE_ORIGIN = "https://www.douglaskent.com";
-const PAGE_URL = `${SITE_ORIGIN}/`;
-const PAGE_ID = `${SITE_ORIGIN}/#page`;
-const PERSON_ID = `${SITE_ORIGIN}/#douglas-kent`;
+function identifiers(resume: Record<string, any>): { pageUrl: string; pageId: string; personId: string } {
+  const pageUrl = `${siteRoot(resume)}/`;
+  return { pageUrl, pageId: `${pageUrl}#page`, personId: `${pageUrl}#douglas-kent` };
+}
 
 interface Profile {
   network?: string;
@@ -95,8 +95,8 @@ interface Citizenship {
  *
  * `sameAs` is the highest-value property on this page: several other people share the
  * name, and this is what tells a machine reader that the site, the LinkedIn profile and
- * the GitHub account are one entity. The website entry is already `url`, so it does not
- * belong here.
+ * the GitHub account are one entity. The `Website` entry is a link for readers to
+ * this same site, so it does not belong here.
  */
 const SAME_AS_NETWORKS = new Set(["LinkedIn", "GitHub"]);
 
@@ -152,6 +152,7 @@ export function buildPersonJsonLd(
 ): Record<string, unknown> {
   const basics = resume.basics ?? {};
   const location = basics.location ?? {};
+  const { pageUrl, pageId, personId } = identifiers(resume);
 
   /**
    * `knowsAbout` is defined as the subject areas a person knows about, and `areasOfExpertise`
@@ -402,7 +403,7 @@ export function buildPersonJsonLd(
         roleName: entry.position,
         startDate: entry.startDate,
         endDate: isOpenEnded(entry.endDate) ? undefined : entry.endDate,
-        author: { "@id": PERSON_ID },
+        author: { "@id": personId },
       }),
     }),
   );
@@ -491,8 +492,8 @@ export function buildPersonJsonLd(
 
   const person = compact({
     "@type": "Person",
-    "@id": PERSON_ID,
-    mainEntityOfPage: { "@id": PAGE_ID },
+    "@id": personId,
+    mainEntityOfPage: { "@id": pageId },
     name: basics.name,
     url: basics.website,
     image: basics.image,
@@ -526,8 +527,8 @@ export function buildPersonJsonLd(
    */
   const page = compact({
     "@type": "ProfilePage",
-    "@id": PAGE_ID,
-    url: PAGE_URL,
+    "@id": pageId,
+    url: pageUrl,
     name: basics.metaTitle,
     description: basics.metaDescription,
     /**
@@ -551,7 +552,7 @@ export function buildPersonJsonLd(
      * reading of `lastUpdated` matches the one the `.docx` path already uses.
      */
     dateModified: `${resumeLastUpdated()}T00:00:00Z`,
-    mainEntity: { "@id": PERSON_ID },
+    mainEntity: { "@id": personId },
     hasPart: projects.map(({ entry }) => ({ "@id": entry.website })),
   });
 

@@ -75,9 +75,9 @@
       </company>
     </div>
 
-    <div resume-type="short">
+    <div if.bind="websiteUrl" resume-type="short">
       <span class="see-complete">Please see details of my complete Professional History here:</span> <a
-        href="https://www.douglaskent.com" target="_blank" rel="noopener noreferrer">https://www.douglaskent.com</a>.
+        href.bind="websiteUrl" target="_blank" rel="noopener noreferrer">${websiteUrl}</a>.
     </div>
     <div resume-type="complete">
       <!--

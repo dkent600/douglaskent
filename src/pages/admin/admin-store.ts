@@ -110,6 +110,8 @@ const ENDPOINT = "/__resume";
 const NO_BASICS: IEditableBasics = { name: "", location: {}, profiles: [] };
 /** A trailing-dot-free address is still a typo worth flagging, so this only checks the shape. */
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+/** Mirrors `siteRoot` in `resume-content.ts`, which fails the build on anything else. */
+const SITE_ROOT = /^https?:\/\/[^\s/?#]+$/;
 const MONTH = /^\d{4}-\d{2}$/;
 /** An ongoing role. Valid for `endDate` only -- a start date cannot be "Present". */
 const PRESENT = /^present$/i;
@@ -462,8 +464,8 @@ export class AdminStore {
     if (basics.email && !EMAIL.test(basics.email.trim())) {
       issues.push({ level: "warning", message: `Basics: email does not look like an address ("${basics.email}")` });
     }
-    if (basics.website && !/^https?:\/\//i.test(basics.website.trim())) {
-      issues.push({ level: "warning", message: `Basics: website has no http(s):// prefix, so it will be read as a relative link ("${basics.website}")` });
+    if (!SITE_ROOT.test(basics.website ?? "")) {
+      issues.push({ level: "error", message: `Basics: site root must be just http(s):// and a host, with no path and no trailing slash ("${basics.website ?? ""}")` });
     }
     for (const profile of this.profiles) {
       const label = profile.network || "(unnamed profile)";

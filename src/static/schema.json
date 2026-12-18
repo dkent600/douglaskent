@@ -49,6 +49,11 @@
           "description": "URL (as per RFC 3986) to your website, e.g. personal homepage",
           "format": "uri"
         },
+        "website": {
+          "type": "string",
+          "description": "The root of this site: scheme and host only, no path and no trailing slash. The base of every URL the build constructs (canonical link, og:url, sitemap, JSON-LD @ids), which fails if this is anything else. Not the link readers follow: that is the Website entry in `profiles`.",
+          "pattern": "^https?://[^\\s/?#]+$"
+        },
         "summary1": {
           "type": "string",
           "description": "Write a biography about yourself"
@@ -87,7 +92,7 @@
         },
         "profiles": {
           "type": "array",
-          "description": "Specify any number of social networks that you participate in",
+          "description": "The links listed under Contact. The Website entry is the address readers follow to reach this site, on the page and in the Word and text documents. It may name any page, and no URL is constructed from it; `basics.website` is the site root for that.",
           "additionalItems": false,
           "items": {
             "type": "object",

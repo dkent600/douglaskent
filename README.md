@@ -123,6 +123,18 @@ title at runtime, which is invisible to anything that does not run JavaScript, s
 to carry them. `resume-head-plugin.ts` owns them, and hand-adding one to `index.html` would only
 duplicate it.
 
+`resume.json` holds the site's address twice, for two different jobs:
+
+* **`basics.website` is the site root.** Every URL the build constructs starts from it: the canonical
+  link, `og:url`, the `sitemap.xml` entries and the JSON-LD `@id`s. It is a scheme and host only, with no
+  path and no trailing slash, and the build fails on anything else (`siteRoot` in `resume-content.ts`).
+* **The `Website` entry in `basics.profiles` is a link for readers.** It appears under Contact on the page,
+  in the short resume's pointer to the complete history, and at the top of `resume.txt` and
+  `resume.docx`. It can point at any page, and nothing is constructed from it.
+
+Moving to another domain means changing both, plus the places that spell the address out, such as
+`basics.image` and `public/robots.txt`. `git grep "douglaskent\.com"` lists them.
+
 The asset hashes change whenever their contents change, and `dist/index.html` is what points at them, so
 **always deploy `index.html` together with `dist/assets`** -- shipping one without the other leaves the
 site referencing bundles that are not there.

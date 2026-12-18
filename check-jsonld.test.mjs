@@ -61,6 +61,25 @@ before(async () => {
 });
 
 describe("buildPersonJsonLd", () => {
+  test("builds its identifiers from basics.website, never from the Website profile", () => {
+    const moved = structuredClone(resume);
+    moved.basics.website = "https://example.com";
+    const ids = buildPersonJsonLd(moved)["@graph"].map((node) => node["@id"]);
+    assert.ok(ids.includes("https://example.com/#page"));
+    assert.ok(ids.includes("https://example.com/#douglas-kent"));
+
+    const relinked = structuredClone(resume);
+    relinked.basics.profiles.find((profile) => profile.network === "Website").url = "https://example.com/elsewhere";
+    assert.deepEqual(buildPersonJsonLd(relinked), block);
+  });
+
+  test("rejects a basics.website that is not a bare site root", () => {
+    for (const website of ["https://example.com/", "https://example.com/resume", "example.com", "", undefined]) {
+      const bad = { ...resume, basics: { ...resume.basics, website } };
+      assert.throws(() => buildPersonJsonLd(bad), /basics\.website must be the site root/);
+    }
+  });
+
   test("is pure: the same input builds the same output", () => {
     assert.deepEqual(buildPersonJsonLd(resume), block);
   });

@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 import type { HtmlTagDescriptor, Plugin } from "vite";
 
-import { resumeLastUpdated } from "./resume-content";
+import { resumeLastUpdated, siteRoot } from "./resume-content";
 import { stripHtml } from "./resume-text";
 
 /**
@@ -39,32 +39,25 @@ const RESUME_PATH = "src/static/resume.json";
 const SITEMAP_PATH = "dist/sitemap.xml";
 
 /**
- * The site origin, defined once. It appears in both the canonical link and `og:url`, and
- * those two must never disagree: a canonical pointing one place while `og:url` points
- * another is precisely the ambiguity canonicalization exists to remove.
- */
-const SITE_ORIGIN = "https://www.douglaskent.com";
-
-/**
  * The address the whole site canonicalizes to: the apex, not a route beneath it. It was
  * `/resume/expanded` on the reasoning that the expanded variant renders every collapsible
  * section and so is the copy with the most text for a crawler to read -- but canonicalizing
  * the site to a sub-route means the address people link and share is not the one the site
  * claims, and consolidates nothing onto the domain itself.
  *
- * `SITE_ORIGIN` carries no trailing slash, so this supplies the one that makes the composed
+ * `siteRoot` carries no trailing slash, so this supplies the one that makes the composed
  * value `https://www.douglaskent.com/` rather than a bare origin.
  */
 const CANONICAL_PATH = "/";
 
 /**
- * The canonical address itself, at module scope so the head tags and `sitemap.xml` are
- * literally the same string rather than two constructions of it. The sitemap's `<loc>` and
+ * The canonical address itself, built here and nowhere else so the canonical link, `og:url`
+ * and `sitemap.xml` cannot disagree. The sitemap's `<loc>` and
  * the `href` on `<link rel="canonical">` have to agree byte for byte -- a sitemap that
  * submits an address the page does not claim as canonical is the same mixed signal the
  * canonical link exists to remove.
  */
-const canonical = `${SITE_ORIGIN}${CANONICAL_PATH}`;
+const canonicalUrl = (resume: Record<string, any>): string => `${siteRoot(resume)}${CANONICAL_PATH}`;
 
 /**
  * The plain-text resume, listed in the sitemap and linked as `rel="alternate"`.
@@ -122,6 +115,7 @@ export function resumeHead(): Plugin {
     async transformIndexHtml() {
       const resume = JSON.parse(await readFile(resolve(process.cwd(), RESUME_PATH), "utf8"));
       const basics = resume.basics ?? {};
+      const canonical = canonicalUrl(resume);
 
       /**
        * `metaTitle` exists because the SERP headline has a length budget that nothing
@@ -274,7 +268,8 @@ export function resumeHead(): Plugin {
        */
       const lastmod = `\n    <lastmod>${resumeLastUpdated()}</lastmod>`;
 
-      const urls = [canonical, `${SITE_ORIGIN}${PLAIN_TEXT_PATH}`]
+      const resume = JSON.parse(await readFile(resolve(process.cwd(), RESUME_PATH), "utf8"));
+      const urls = [canonicalUrl(resume), `${siteRoot(resume)}${PLAIN_TEXT_PATH}`]
         .map((loc) => `  <url>\n    <loc>${loc}</loc>${lastmod}\n  </url>`)
         .join("\n");
 

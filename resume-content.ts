@@ -123,15 +123,39 @@ export function resumeLastUpdated(): string {
  * `resume.json` is never modified here.
  */
 
+/** A scheme and a host, with nothing after them. */
+const SITE_ROOT = /^https?:\/\/[^\s/?#]+$/;
+
+/**
+ * The root of the site, from `basics.website`. Every URL the build constructs starts here: the
+ * canonical link, `og:url`, the sitemap's entries and the JSON-LD `@id`s.
+ *
+ * `basics.website` is not the link a reader follows. That is the `Website` entry in
+ * `basics.profiles`, which may name any page on the site and from which nothing is constructed.
+ *
+ * Throws rather than trimming the value into shape. A path or a trailing slash here would end
+ * up inside every URL built from it, and a published canonical link that is quietly wrong is
+ * far more expensive than a build that stops.
+ */
+export function siteRoot(resume: Record<string, any>): string {
+  const website: unknown = resume.basics?.website;
+  if (typeof website !== "string" || !SITE_ROOT.test(website)) {
+    throw new Error(
+      `basics.website must be the site root, with no path and no trailing slash, e.g. "https://www.example.com"; found ${JSON.stringify(website)}`,
+    );
+  }
+  return website;
+}
+
 /**
  * `basics.profiles` networks that belong in the contact block, in the order listed.
  *
  * Email is excluded along with both phone numbers, the street address and the postal code.
  * These documents are published to the open web, so the contact block carries only what is
- * already public: the site, LinkedIn and GitHub. `Website` is excluded here because
- * `basics.website` already supplies the same URL.
+ * already public: the site, LinkedIn and GitHub. The site's address comes from its profile and
+ * not from `basics.website`, because it is printed for a reader to follow; see `siteRoot`.
  */
-const CONTACT_NETWORKS = ["LinkedIn", "GitHub"];
+const CONTACT_NETWORKS = ["Website", "LinkedIn", "GitHub"];
 
 /**
  * Values of `endDate` that mean the job has not ended, alongside a missing or empty field.
@@ -548,8 +572,6 @@ export function buildResumeContent(
     .map((part) => clean(part))
     .filter((part) => part !== "");
   if (place.length > 0) subtitles.push(place.join(", "));
-
-  push(clean(basics.website));
 
   const profiles: Array<Record<string, any>> = Array.isArray(basics.profiles) ? basics.profiles : [];
   for (const network of CONTACT_NETWORKS) {

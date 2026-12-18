@@ -34,7 +34,7 @@
       <label>Phone 2
         <input type="text" value.bind="store.basics.phone2 & debounce:150" input.trigger="store.touch()">
       </label>
-      <label class="wide">Website
+      <label class="wide">Site root <span class="hint"><code>basics.website</code>: the base of every url the build constructs, so no path and no trailing slash. The link readers follow is the Website profile below</span>
         <input type="url" value.bind="store.basics.website & debounce:150" input.trigger="store.touch()">
       </label>
     </div>

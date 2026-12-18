@@ -31,6 +31,12 @@ export class History {
       company.showingHighlights = false;
       return company;
     });
+  /**
+   * Where the short resume sends a reader for the rest of the history: the `Website` profile,
+   * the same link Contact shows. Not `basics.website`, which is the site root that URLs are
+   * constructed from. Without that profile the sentence is not shown.
+   */
+  readonly websiteUrl: string | undefined = this.resumeStore.profiles.find((profile) => profile.network === "Website")?.url;
 
   constructor() {
     /**
