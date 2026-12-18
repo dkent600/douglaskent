@@ -555,7 +555,7 @@
       "categories": [
         "Blockchain"
       ],
-      "url": "https://ethereum.org/en/"
+      "url": "https://arbitrum.io/"
     },
     {
       "name": "ReFi",
@@ -1117,7 +1117,7 @@
       "categories": [
         "Cryptography"
       ],
-      "url": "https://en.wikipedia.org/wiki/Data_Encryption_Standard"
+      "url": "https://en.wikipedia.org/wiki/SHA-2"
     },
     {
       "name": "SQL Server Semantic Search",
@@ -2120,7 +2120,6 @@
         "jQuery",
         "Ajax",
         "Bootstrap",
-        "Ajax",
         "Entity Framework",
         "RequireJS",
         "D3",
