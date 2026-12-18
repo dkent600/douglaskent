@@ -290,10 +290,11 @@ Highlights:
 - Designed eval data that measured failure in both directions - what the
   pipeline missed and what it invented - rather than only rewarding recall
 - Built confidentiality controls with a human in the loop: no finding reaches
-  client-facing output without explicit approval, and automated
-  de-identification retains to be reviewed anything it misses - with the
-  client-safe boundary enforced by the package structure, so the human-review
-  interface is structurally incapable of holding internal findings
+  client-facing output without explicit human approval. Automated
+  de-identification retains anything it misses to be reviewed by humans - with
+  the client-safe boundary enforced by the package structure, so the
+  human-review interface is structurally incapable of holding back internal
+  findings
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
@@ -621,7 +622,7 @@ Revionics | 11/2011 - 03/2013
 https://www.revionics.com/
 
 Description:
-Lead an offshore development team and participated in an Agile Scrum
+Led an offshore development team and participated in an Agile Scrum
 environment in the architecture and development of portions of a complex
 enterprise-scale, customer-facing web application
 
@@ -629,8 +630,8 @@ Highlights:
 - In daily scrums, coordinated and helped train a team of seven developers
   located in India. Training was primarily on Agile, development processes,
   and in the standards of code development quality upheld at Revionics
-- Led a team three developers in India in the architecture and development of
-  a web GUI for managing security rights in the Revionics web application.
+- Led a team of three developers in India in the architecture and development
+  of a web GUI for managing security rights in the Revionics web application.
   Responsible for the entire architecture, quality of the result, coordination
   of the entire team, and timely delivery. Did half the coding myself
 - Saved the security rights project, in jeopardy of missing its deadline, by
