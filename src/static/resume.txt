@@ -166,7 +166,7 @@ SKILLS AND TECHNOLOGIES
 AI
   Applied AI Development, Agent/AI-assisted Development, Large Language Models
   (LLMs), LLM Pipeline Architecture, LLM Evaluation, LLM Orchestration,
-  Non-Deterministic System Testing, Human-in-the-Loop Design, Prompt
+  Non-Deterministic System Validation, Human-in-the-Loop Design, Prompt
   Engineering, De-identification, Responsible AI, Synthetic Data Generation,
   Claude Code for VS Code, Claude.ai (LLM), ChatGPT (LLM), GitHub Copilot, LLM
   APIs
@@ -298,12 +298,12 @@ Highlights:
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
 Development, TypeScript, Large Language Models (LLMs), LLM Pipeline
-Architecture, LLM Evaluation, LLM Orchestration, Human-in-the-Loop Design,
-Prompt Engineering, De-identification, Responsible AI, Synthetic Data
-Generation, Claude Code for VS Code, Claude.ai (LLM), ChatGPT (LLM), GitHub
-Copilot, Aurelia 2, Domain Modeling, LLM APIs, Requirements Analysis, Fastify,
-TailWind CSS, Axios, Node.js, Awilix, Vite, HTML, Visual Studio Code, Vitest,
-NPM, Non-Deterministic System Validation
+Architecture, LLM Evaluation, LLM Orchestration, Non-Deterministic System
+Validation, Human-in-the-Loop Design, Prompt Engineering, De-identification,
+Responsible AI, Synthetic Data Generation, Claude Code for VS Code, Claude.ai
+(LLM), ChatGPT (LLM), GitHub Copilot, Aurelia 2, Domain Modeling, LLM APIs,
+Requirements Analysis, Fastify, TailWind CSS, Axios, Node.js, Awilix, Vite,
+HTML, Visual Studio Code, Vitest, NPM
 
 
 Applied Blockchain Software Engineer & Architect
