@@ -290,11 +290,10 @@ Highlights:
 - Designed eval data that measured failure in both directions - what the
   pipeline missed and what it invented - rather than only rewarding recall
 - Built confidentiality controls with a human in the loop: no finding reaches
-  client-facing output without explicit human approval. Automated
-  de-identification retains anything it misses to be reviewed by humans - with
-  the client-safe boundary enforced by the package structure, so the
-  human-review interface is structurally incapable of holding back internal
-  findings
+  client-facing output without explicit approval, and automated
+  de-identification holds for review anything it can't resolve - with the
+  client-safe boundary enforced by the package structure, so the human-review
+  interface is structurally incapable of holding internal findings
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
@@ -478,7 +477,7 @@ Highlights:
 - Designed and implemented a well-reviewed architecture for the original
   version of DAOstack Arc.js (https://github.com/daostack/arc.js_legacy)
 - Implemented Vanille (https://github.com/daostack/vanille), open-source
-  software that leverage DAOStack Arc (https://github.com/daostack/arc) to
+  software that leveraged DAOStack Arc (https://github.com/daostack/arc) to
   facilitate the creation of DAOstack DAOs
 
 Skills / Technologies:
