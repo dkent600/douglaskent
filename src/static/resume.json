@@ -61,7 +61,7 @@
   ],
   "accomplishments": [
     {
-      "text": "Working with subjective human voices and non-deterministic AI interpretations, I led the design and development of Human Lens, an AI-native qualitative analysis application designed to produce findings solid enough for a DEI consultancy to advise its clients with confidence.",
+      "text": "Working with subjective human voices and non-deterministic AI interpretations, I led the design and development of Human Lens, an AI-native qualitative analysis application designed to produce findings traceable to the participants' own words.",
       "showOnShort": true
     },
     {
@@ -1774,18 +1774,18 @@
       "position": "Applied AI Software Engineer & Architect",
       "website": "https://github.com/dkent600/HumanLens",
       "startDate": "2026-05",
-      "summary": "Translated a firm's published qualitative analysis practice into a full-stack web application wrapping a bounded, testable LLM pipeline: staged contracts between components, empirical calibration to reduce output variance, and a client-safe boundary enforced from the pipeline through to the browser interface. Owned design, architecture, implementation, and QA end to end. Modeled on the practice of an existing DEI consultancy.",
+      "summary": "Designed and built a full-stack web application around a multi-stage LLM pipeline that analyzes open-ended interview and survey responses. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. In progress: real-model runs use the evaluation harness; the web app demo uses a simulated model.",
       "endDate": "present",
       "highlights": [
-        "Scoped, designed, and built in TypeScript — Aurelia 2 web application over a Fastify/Node service — with sole authority over every architectural decision; 129 evals green across backend and frontend (at this writing)",
+        "Scoped and designed the system in TypeScript — Aurelia 2 web application over a Fastify/Node service — with sole authority over every architectural decision; 250+ automated tests passing",
         "Ran a hybrid human/AI development process: delegated implementation to a coding agent, routed design decisions through an independent review model, and adjudicated every conflict personally",
-        "Derived functional requirements and the domain model by using an LLM to analyze a DEI consultancy's published materials, translating an external firm's stated methodology into implementable analytic stages",
-        "Guaranteed processing completeness in orchestration code rather than in prompts — every input provably resolves to one of four explicit terminal states, so nothing is silently dropped",
-        "Designed a seven-lens analytic architecture running in six ordered waves; three lenses validated against a real model to date, with calibration driven by a purpose-built synthetic evaluation dataset",
-        "Made a non-deterministic system testable: captured real model responses once and replayed them, so runs became reproducible and far cheaper",
-        "Designed eval data that measured failure in both directions — what the pipeline missed and what it invented — rather than only rewarding recall",
+        "Derived functional requirements and the domain model by using an LLM to analyze a DEI consultancy's published materials, translating its stated methodology into implementable analytic stages",
+        "Designed an architecture of seven analytic stages (\"lenses\") running in six ordered waves; three calibrated against a real model to date, using a purpose-built synthetic dataset",
+        "Enforced processing completeness in orchestration code rather than in prompts: in the two lenses that analyze responses individually, every response ends in one of four recorded outcomes, verified with property-based and crash-recovery tests",
+        "Built a freeze-and-replay evaluation harness so prompt changes can be compared on identical input, designed to cut each test run from about 80 model calls to one",
+        "Designed evaluation data that measures failure in both directions — what the pipeline missed and what it invented — rather than only rewarding recall",
         "Implemented confidentiality controls in code: only material that has passed a de-identification gate reaches AI analysis, findings are withheld from client-facing output by default, and the package structure gives the browser interface only client-safe data types",
-        "Designed, not yet implemented: automated detection of identifying details that people missed when de-identifying the source material, and human review of both flagged material and AI findings"
+        "Planned, not yet implemented: automated detection of identifying details that people missed when de-identifying the source material, and human review of both flagged material and AI findings"
       ],
       "skills": [
         "TypeScript",

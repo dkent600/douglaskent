@@ -335,7 +335,7 @@
       "@id": "https://github.com/dkent600/HumanLens",
       "url": "https://github.com/dkent600/HumanLens",
       "name": "Independent Project (Human Lens)",
-      "description": "Translated a firm's published qualitative analysis practice into a full-stack web application wrapping a bounded, testable LLM pipeline: staged contracts between components, empirical calibration to reduce output variance, and a client-safe boundary enforced from the pipeline through to the human-review interface. Owned design, architecture, implementation, and QA end to end. Modeled on the practice of an existing DEI consultancy.",
+      "description": "Designed and built a full-stack web application around a multi-stage LLM pipeline that analyzes open-ended interview and survey responses. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. In progress: real-model runs use the evaluation harness; the web app demo uses a simulated model.",
       "keywords": [
         "TypeScript",
         "Visual Studio Code",
