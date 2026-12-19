@@ -7,7 +7,7 @@
       "url": "https://www.douglaskent.com/",
       "name": "Douglas Kent — Applied AI & Blockchain Software Engineer",
       "description": "Applied AI and blockchain software engineer who builds products end to end, from LLM applications to Web3 platforms. Hands-on technical leader and mentor.",
-      "dateModified": "2026-12-18T00:00:00Z",
+      "dateModified": "2026-12-19T00:00:00Z",
       "mainEntity": {
         "@id": "https://www.douglaskent.com/#douglas-kent"
       },
@@ -120,7 +120,7 @@
         "DAO Governance Systems",
         "End-to-End Product Engineering",
         "Technical Leadership and Mentoring",
-        "Human-in-the-Loop Systems",
+        "Human-Centered AI Systems",
         "AI System Evaluation and Testing",
         "Enterprise APIs and Systems Integration",
         "DeFi and ReFi",
@@ -335,7 +335,7 @@
       "@id": "https://github.com/dkent600/HumanLens",
       "url": "https://github.com/dkent600/HumanLens",
       "name": "Independent Project (Human Lens)",
-      "description": "Designed and built a full-stack web application around a multi-stage LLM pipeline that analyzes open-ended interview and survey responses. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. In progress: real-model runs use the evaluation harness; the web app demo uses a simulated model.",
+      "description": "Designed and built a full-stack web application in which a multi-stage LLM pipeline surfaces what people's de-identified accounts of workplace experiences reveal about belonging, trust, dignity, and culture — all central to diversity, equity, and inclusion (DEI). Because human experience is subjective and AI interpretation is non-deterministic, every insight is traceable to the accounts behind it. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. In progress: the web app demo currently uses a simulated model; testing with a real LLM runs through a separate evaluation tool.",
       "keywords": [
         "TypeScript",
         "Visual Studio Code",

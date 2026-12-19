@@ -41,7 +41,7 @@ Blockchain dApps and Smart Contracts
 DAO Governance Systems
 End-to-End Product Engineering
 Technical Leadership and Mentoring
-Human-in-the-Loop Systems
+Human-Centered AI Systems
 AI System Evaluation and Testing
 Enterprise APIs and Systems Integration
 DeFi and ReFi
@@ -51,10 +51,12 @@ Decision and Risk Analysis
 
 SELECTED ACCOMPLISHMENTS
 
-- Working with subjective human voices and non-deterministic AI
-  interpretations, I led the design and development of Human Lens, an
-  AI-native qualitative analysis application designed to produce findings
-  traceable to the participants' own words.
+- I led the design and development of Human Lens, an LLM-powered application
+  that surfaces what people's de-identified accounts of workplace experiences
+  reveal about belonging, trust, dignity, and culture - all central to
+  diversity, equity, and inclusion (DEI). Recognizing that human experience is
+  subjective and AI interpretation is non-deterministic, I designed the
+  application so that every insight is traceable to the accounts behind it.
 - With Curve Labs, I coded, delivered and led, in some cases single-handedly,
   the front-end development of multiple complex Web3 dApps leveraging Ethereum
   smart contracts in the domains of decentralized finance (DeFi) and
@@ -262,42 +264,46 @@ Independent Project (Human Lens) | 05/2026 - Present
 https://github.com/dkent600/HumanLens
 
 Description:
-Designed and built a full-stack web application around a multi-stage LLM
-pipeline that analyzes open-ended interview and survey responses.
-Self-directed project, modeled on the published practice of an existing DEI
-consultancy. Owned requirements, architecture, and QA, and directed a coding
-agent's implementation. In progress: real-model runs use the evaluation
-harness; the web app demo uses a simulated model.
+Designed and built a full-stack web application in which a multi-stage LLM
+pipeline surfaces what people's de-identified accounts of workplace
+experiences reveal about belonging, trust, dignity, and culture - all central
+to diversity, equity, and inclusion (DEI). Because human experience is
+subjective and AI interpretation is non-deterministic, every insight is
+traceable to the accounts behind it. Self-directed project, modeled on the
+published practice of an existing DEI consultancy. Owned requirements,
+architecture, and QA, and directed a coding agent's implementation. In
+progress: the web app demo currently uses a simulated model; testing with a
+real LLM runs through a separate evaluation tool.
 
 Highlights:
-- Scoped and designed the system in TypeScript - Aurelia 2 web application
-  over a Fastify/Node service - with sole authority over every architectural
-  decision; 250+ automated tests passing
-- Ran a hybrid human/AI development process: delegated implementation to a
-  coding agent, routed design decisions through an independent review model,
-  and adjudicated every conflict personally
-- Derived functional requirements and the domain model by using an LLM to
-  analyze a DEI consultancy's published materials, translating its stated
-  methodology into implementable analytic stages
-- Designed an architecture of seven analytic stages ("lenses") running in six
-  ordered waves; three calibrated against a real model to date, using a
-  purpose-built synthetic dataset
-- Enforced processing completeness in orchestration code rather than in
-  prompts: in the two lenses that analyze responses individually, every
-  response ends in one of four recorded outcomes, verified with property-based
+- Designed the system in TypeScript: an Aurelia 2 web application over a
+  Fastify/Node service, with 250+ automated tests passing
+- Enforced traceability in code: every insight must link to at least one
+  source account, and the software counts the supporting evidence rather than
+  trusting the model's claim
+- Designed a pipeline of seven analytic stages ("lenses") running in six
+  ordered steps; prompts for three have been tuned so far by reviewing real
+  LLM output on a purpose-built synthetic dataset
+- Prevented silent data loss through orchestration code rather than prompts:
+  in the two lenses that analyze accounts individually, every item sent to the
+  model ends in one of four recorded outcomes, verified with property-based
   and crash-recovery tests
-- Built a freeze-and-replay evaluation harness so prompt changes can be
-  compared on identical input, designed to cut each test run from about 80
-  model calls to one
-- Designed evaluation data that measures failure in both directions - what the
-  pipeline missed and what it invented - rather than only rewarding recall
-- Implemented confidentiality controls in code: only material that has passed
-  a de-identification gate reaches AI analysis, findings are withheld from
-  client-facing output by default, and the package structure gives the browser
-  interface only client-safe data types
-- Planned, not yet implemented: automated detection of identifying details
-  that people missed when de-identifying the source material, and human review
-  of both flagged material and AI findings
+- Built a freeze-and-replay tool for evaluating analysis across accounts:
+  prompt changes are compared on identical saved input, using one model call
+  per run instead of about 80
+- Designed evaluation data to expose failure in both directions: patterns the
+  pipeline should find, and neutral or isolated accounts it should not
+  over-interpret
+- Built confidentiality controls into the code: AI analysis receives only
+  material cleared by a de-identification gate, insights are withheld from
+  client-facing output by default, and the browser interface gets only
+  client-safe data types (automated detection of missed identifying details,
+  and human review, are planned but not yet built)
+- Derived requirements and the domain model from a DEI consultancy's published
+  materials, using an LLM to help translate its stated methodology into
+  implementable stages
+- Directed a coding agent's implementation, had design decisions challenged by
+  an independent review model, and personally resolved every disagreement
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
