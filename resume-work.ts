@@ -7,6 +7,11 @@
  * its own id, title, dates, summary, highlights and skills, and the company keeps only what
  * the roles share: its name, and flags such as `personal`.
  *
+ * A personal project with `positions` is written the other way round. One job title covers
+ * several projects, so the title is the shared heading, in `company`, and each `position`
+ * names a project. `workRoles` puts the two back, so its callers always find a job title in
+ * `position` and a company or project in `company`.
+ *
  * Every consumer except the page's history section wants roles rather than companies -- the
  * JSON-LD publishes one node per role, LinkedIn lists one entry per role, the text and Word
  * documents give each role its own heading -- so they call `workRoles` and never see the
@@ -45,6 +50,10 @@ export const hasPositions = (entry: WorkRecord): boolean => Array.isArray(entry.
  * repository, and the company's, if it has one, is only a fallback -- so a company can set
  * a default such as `remote` once and a position can still differ from it.
  *
+ * In a personal entry with `positions`, `company` holds the job title and `position` the
+ * project (see the top of this file), so the two are exchanged here. A single-role personal
+ * entry already has them the usual way round and is left alone.
+ *
  * `path` is where the role sits in the file -- `work[3]` or `work[1].positions[0]` -- so a
  * warning can name the entry a person would go looking for. It is not resume data, and no
  * output carries it.
@@ -54,6 +63,9 @@ export function workRoles(work: unknown): Array<WorkRole & { path: string }> {
   return work.flatMap((entry: WorkRecord, index: number) => {
     if (!hasPositions(entry)) return [{ ...entry, path: `work[${index}]` }];
     const { positions, id, ...shared } = entry;
-    return (positions as Array<WorkRecord>).map((position, at) => ({ ...shared, ...position, companyId: id, path: `work[${index}].positions[${at}]` }));
+    return (positions as Array<WorkRecord>).map((position, at) => {
+      const role = { ...shared, ...position, companyId: id, path: `work[${index}].positions[${at}]` } as WorkRole & { path: string };
+      return role.personal === true ? { ...role, company: role.position, position: role.company } : role;
+    });
   });
 }

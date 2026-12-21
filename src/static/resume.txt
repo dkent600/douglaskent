@@ -315,8 +315,8 @@ Analysis, Fastify, TailWind CSS, Axios, Node.js, Awilix, Vite, HTML, Visual
 Studio Code, Vitest, NPM
 
 
-Butterfly Web App
-Applied Blockchain Software Engineer & Architect | 06/2025 - 09/2025
+Applied Blockchain Software Engineer & Architect
+Butterfly Web App | 06/2025 - 09/2025
 https://github.com/dkent600/batch-take-profit
 
 Description:
@@ -340,8 +340,8 @@ GitHub Copilot, Blockchain, Cryptocurrencies, DeFi, Aurelia 2, MVVM, TailWind
 CSS, Axios, Vite, FluentUI Web Components, GitHub
 
 
-Butterfly REST API Service
-Applied Blockchain Software Engineer & Architect | 06/2025 - 09/2025
+Applied Blockchain Software Engineer & Architect
+Butterfly REST API Service | 06/2025 - 09/2025
 https://github.com/dkent600/butterfly-services
 
 Description:

@@ -107,6 +107,43 @@ describe("buildPersonJsonLd", () => {
     assert.equal(nodesOfType("SoftwareApplication").length, expected);
   });
 
+  /**
+   * A personal project with `positions` carries the job title in `company` and a project name
+   * in each `position`. Synthetic entries, so this holds whatever the resume says today.
+   */
+  test("a grouped personal project is named by its position, with the company as the role", () => {
+    const role = { startDate: "2025-01", endDate: "2025-02", showOnShort: true };
+    const work = [
+      {
+        id: "a",
+        company: "Job Title",
+        personal: true,
+        positions: [
+          { ...role, id: "b", position: "Project One", website: "https://example.com/one" },
+          { ...role, id: "c", position: "Project Two", website: "https://example.com/two" },
+        ],
+      },
+      { ...role, id: "d", company: "Project Three", position: "Job Title", personal: true, website: "https://example.com/three" },
+      { id: "e", company: "Employer", website: "https://example.com/employer", positions: [{ ...role, id: "f", position: "Engineer" }] },
+    ];
+    const nodes = buildPersonJsonLd({ ...resume, work })["@graph"];
+
+    const applications = nodes.filter((node) => node["@type"] === "SoftwareApplication");
+    assert.deepEqual(
+      applications.map((node) => [node.name, node.author.roleName]),
+      [
+        ["Project One", "Job Title"],
+        ["Project Two", "Job Title"],
+        ["Project Three", "Job Title"],
+      ],
+    );
+
+    const employer = nodes.find((node) => node["@type"] === "Organization");
+    const person = nodes.find((node) => node["@type"] === "Person");
+    assert.equal(employer.name, "Employer");
+    assert.equal(person.worksFor[0].roleName, "Engineer");
+  });
+
   test("publishes one Organization per distinct employer website", () => {
     const expected = new Set(
       publishedEntries()

@@ -768,7 +768,8 @@ export function buildResumeContent(
    * projects -- so it is not chronological and sorting is required rather than cosmetic.
    *
    * A company that holds several `positions` contributes one entry for each, every one
-   * carrying the company's name on its company/dates line. That is how two Microsoft roles
+   * carrying the company's name on its company/dates line -- or, for a personal project, its
+   * own project name there, under the shared job title. That is how two Microsoft roles
    * have always read here, and it keeps each role a `Heading2` of its own in the Word
    * outline. Positions of one company with the same start date stay together, in the order
    * the company lists them, because ties keep source order.
