@@ -167,6 +167,129 @@
   ],
   "skills": [
     {
+      "name": "Model Context Protocol (MCP)",
+      "priority": 0.042,
+      "categories": [
+        "AI"
+      ],
+      "url": "https://modelcontextprotocol.io/"
+    },
+    {
+      "name": "AI Agents",
+      "priority": 0.043,
+      "categories": [
+        "AI"
+      ],
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+      "name": "MCP Server Development",
+      "priority": 0.044,
+      "categories": [
+        "AI"
+      ],
+      "url": "https://modelcontextprotocol.io/"
+    },
+    {
+      "name": "LLM Fact-Checking and Grounding",
+      "priority": 0.101,
+      "categories": [
+        "AI"
+      ],
+      "url": ""
+    },
+    {
+      "name": "LLM Cost Optimization",
+      "priority": 1.061,
+      "categories": [
+        "AI"
+      ],
+      "url": ""
+    },
+    {
+      "name": "LLM Tool Use",
+      "priority": 1.062,
+      "categories": [
+        "AI"
+      ],
+      "url": ""
+    },
+    {
+      "name": "Structured Outputs",
+      "priority": 1.063,
+      "categories": [
+        "AI"
+      ],
+      "url": ""
+    },
+    {
+      "name": "Prompt Caching",
+      "priority": 1.064,
+      "categories": [
+        "AI"
+      ],
+      "url": ""
+    },
+    {
+      "name": "Cloudflare Workers",
+      "priority": 0.24,
+      "categories": [
+        "Cloud Services",
+        "Website and Application Hosting"
+      ],
+      "url": "https://workers.cloudflare.com/"
+    },
+    {
+      "name": "Serverless Architecture",
+      "priority": 3.02,
+      "categories": [
+        "Website and Application Development",
+        "Cloud Services"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Serverless_computing"
+    },
+    {
+      "name": "Cloudflare D1",
+      "priority": 4.02,
+      "categories": [
+        "Data Stores",
+        "Cloud Services"
+      ],
+      "url": "https://developers.cloudflare.com/d1/"
+    },
+    {
+      "name": "Drizzle ORM",
+      "priority": 4.04,
+      "categories": [
+        "Data Stores"
+      ],
+      "url": "https://orm.drizzle.team/"
+    },
+    {
+      "name": "Notion API",
+      "priority": 3.03,
+      "categories": [
+        "Website and Application Development"
+      ],
+      "url": "https://developers.notion.com/"
+    },
+    {
+      "name": "OAuth 2.0",
+      "priority": 3.05,
+      "categories": [
+        "Website and Application Development"
+      ],
+      "url": "https://oauth.net/2/"
+    },
+    {
+      "name": "Property-Based Testing",
+      "priority": 4.025,
+      "categories": [
+        "Test Frameworks"
+      ],
+      "url": "https://fast-check.dev/"
+    },
+    {
       "name": "Product Development",
       "priority": 0.0099,
       "categories": [
@@ -1769,21 +1892,77 @@
   ],
   "work": [
     {
+      "id": "c7nb4r1a",
+      "company": "Independent Project (ConBria)",
+      "position": "Applied AI Software Engineer & Architect",
+      "website": "https://conbria.ai",
+      "startDate": "2026-10",
+      "endDate": "present",
+      "summary": "Designed and built a hosted, multi-user AI job-search assistant that people use by chatting with Claude, with results kept in their own Notion workspace. It scans job sources on a schedule, grades each posting against the person's profile and where they can legally work, researches employers, and drafts tailored résumés whose claims are checked against the person's own résumé. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
+      "highlights": [
+        "Designed the system in TypeScript on Cloudflare Workers, with an MCP server as its interface and 2,700+ automated tests passing, including property-based tests",
+        "Built fact-checking into résumé drafting: code checks numbers, dates, and names against the source résumé, a separate LLM call checks that rewording doesn't overstate a claim, and lines that still fail are removed or fall back to the source résumé's own wording",
+        "Controlled LLM cost with two-tier grading: a small model screens every posting, and only promising ones go to a stronger model",
+        "Kept hard rules in code rather than prompts: the model reports what a posting says, and code applies the person's limits on location, pay, hours, and languages, and screens out likely scams",
+        "Protected user data: content stays in each person's own Notion, access tokens are encrypted, and nothing is ever sent to an employer on their behalf",
+        "Integrated five job sources (Himalayas, Jobicy, Greenhouse, Ashby, Lever) behind one common interface"
+      ],
+      "skills": [
+        "Model Context Protocol (MCP)",
+        "AI Agents",
+        "MCP Server Development",
+        "LLM Fact-Checking and Grounding",
+        "LLM Cost Optimization",
+        "LLM Tool Use",
+        "Structured Outputs",
+        "Prompt Caching",
+        "Cloudflare Workers",
+        "Serverless Architecture",
+        "Cloudflare D1",
+        "Drizzle ORM",
+        "Notion API",
+        "OAuth 2.0",
+        "Property-Based Testing",
+        "Applied AI Development",
+        "Large Language Models (LLMs)",
+        "LLM Pipeline Architecture",
+        "LLM Orchestration",
+        "LLM APIs",
+        "Prompt Engineering",
+        "Human-in-the-Loop Design",
+        "Non-Deterministic System Validation",
+        "Agent/AI-assisted Development",
+        "Claude",
+        "End-to-End Product Ownership",
+        "Requirements Analysis",
+        "Domain Modeling",
+        "Systems Integration",
+        "API Design",
+        "Encryption",
+        "TypeScript",
+        "Node.js",
+        "Vitest"
+      ],
+      "personal": true,
+      "notable": true,
+      "showOnShort": true
+    },
+    {
       "id": "0gzqostf",
       "company": "Independent Project (Human Lens)",
       "position": "Applied AI Software Engineer & Architect",
       "website": "https://github.com/dkent600/HumanLens",
       "startDate": "2026-05",
-      "endDate": "present",
-      "summary": "Designed and built a full-stack web application in which a multi-stage LLM pipeline surfaces what people's de-identified accounts of workplace experiences reveal about belonging, trust, dignity, and culture — all central to diversity, equity, and inclusion (DEI). Because human experience is subjective and AI interpretation is non-deterministic, every insight is traceable to the accounts behind it. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. In progress: the web app demo currently uses a simulated model; testing with a real LLM runs through a separate evaluation tool.",
+      "endDate": "2026-10",
+      "summary": "Designed and built a full-stack web application in which a multi-stage LLM pipeline surfaces what people's de-identified accounts of workplace experiences reveal about belonging, trust, dignity, and culture — all central to diversity, equity, and inclusion (DEI). Because human experience is subjective and AI interpretation is non-deterministic, every insight is traceable to the accounts behind it. Self-directed project, modeled on the published practice of an existing DEI consultancy. Owned requirements, architecture, and QA, and directed a coding agent's implementation. The web app demo uses a simulated model; testing with a real LLM ran through a separate evaluation tool.",
       "highlights": [
         "Designed the system in TypeScript: an Aurelia 2 web application over a Fastify/Node service, with 250+ automated tests passing",
         "Enforced traceability in code: every insight must link to at least one source account, and the software counts the supporting evidence rather than trusting the model's claim",
-        "Designed a pipeline of seven analytic stages (\"lenses\") running in six ordered steps; prompts for three have been tuned so far by reviewing real LLM output on a purpose-built synthetic dataset",
+        "Designed a pipeline of seven analytic stages (\"lenses\") running in six ordered steps; prompts for three were tuned by reviewing real LLM output on a purpose-built synthetic dataset",
         "Prevented silent data loss through orchestration code rather than prompts: in the two lenses that analyze accounts individually, every item sent to the model ends in one of four recorded outcomes, verified with property-based and crash-recovery tests",
         "Built a freeze-and-replay tool for evaluating analysis across accounts: prompt changes are compared on identical saved input, using one model call per run instead of about 80",
         "Designed evaluation data to expose failure in both directions: patterns the pipeline should find, and neutral or isolated accounts it should not over-interpret",
-        "Built confidentiality controls into the code: AI analysis receives only material cleared by a de-identification gate, insights are withheld from client-facing output by default, and the browser interface gets only client-safe data types (automated detection of missed identifying details, and human review, are planned but not yet built)",
+        "Built confidentiality controls into the code: AI analysis receives only material cleared by a de-identification gate, insights are withheld from client-facing output by default, and the browser interface gets only client-safe data types (automated detection of missed identifying details, and human review, are not implemented)",
         "Derived requirements and the domain model from a DEI consultancy's published materials, using an LLM to help translate its stated methodology into implementable stages",
         "Directed a coding agent's implementation, had design decisions challenged by an independent review model, and personally resolved every disagreement"
       ],
