@@ -1,15 +1,38 @@
 import { bindable, customElement, resolve } from "aurelia";
 
-import { ICompany, IResumeStore, ISkill } from "../../../../stores/resume-store";
+import { hasPositions, positionsOf } from "../../../../../resume-work";
+import { ICompany, IResumeStore, IRole, ISkill } from "../../../../stores/resume-store";
 
 import template from "./history.html";
 
 /**
  * `showingHighlights` is view state rather than resume data, so it has no place in
- * resume.json -- and ICompany is inferred from that json. Layer it on here, where the
- * template binds to it.
+ * resume.json. Layer it on here, where the template binds to it.
+ *
+ * `websiteLabel` is the link text for a role's own website under a company that holds
+ * several roles. A single-role company links its name instead, so it never reads this.
  */
-type ICompanyView = ICompany & { showingHighlights: boolean };
+type IRoleView = IRole & { showingHighlights: boolean; websiteLabel: string };
+
+/**
+ * A company and the roles held there.
+ *
+ * Every company has `roles`, so the template has one shape to render: a single-role company
+ * is a company with one role, which is itself. `grouped` is whether the company holds a
+ * `positions` array, and it is what decides the layout -- the company named once above its
+ * roles, rather than under each role's title as a single-role company has always been.
+ *
+ * `showOnShort` is derived: a company is on the short resume when any of its roles is.
+ */
+interface ICompanyView {
+  company: ICompany;
+  grouped: boolean;
+  showOnShort: boolean;
+  roles: Array<IRoleView>;
+}
+
+/** The address without its scheme or trailing slash, which is all a reader needs to see. */
+const websiteLabel = (url: string | undefined): string => (url ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 @customElement({ name: "history", template })
 export class History {
@@ -22,15 +45,10 @@ export class History {
   readonly toggleAfterIndex = 7;
   readonly skillByName: Map<string, ISkill> = new Map<string, ISkill>();
   readonly resumeStore = resolve(IResumeStore);
-  readonly companies: Array<ICompanyView> = this.resumeStore.companies
-    // .sort((a, b) => {
-    //   return evaluateDateTime(a.endDate, b.endDate, -1);
-    // })
-    .map((s) => {
-      const company = s as ICompanyView;
-      company.showingHighlights = false;
-      return company;
-    });
+  readonly companies: Array<ICompanyView> = this.resumeStore.companies.map((company) => {
+    const roles = positionsOf(company).map((role) => ({ ...(role as IRole), showingHighlights: false, websiteLabel: websiteLabel(role.website) }));
+    return { company, grouped: hasPositions(company), showOnShort: roles.some((role) => role.showOnShort), roles };
+  });
   /**
    * Where the short resume sends a reader for the rest of the history: the `Website` profile,
    * the same link Contact shows. Not `basics.website`, which is the site root that URLs are
@@ -94,8 +112,17 @@ export class History {
     return this.showingEntireHistory ? this.companies.slice(this.toggleAfterIndex) : [];
   }
 
-  companySkills(company: ICompany, _skillByName: Map<string, ISkill>): Array<ISkill> {
-    return company.skills
+  /**
+   * The roles a company shows. Closed, that is only its `showOnShort` roles, the same
+   * selection that put the company on the list; open, it is all of them. `showingEntire`
+   * is passed in rather than read so the binding re-evaluates when it changes.
+   */
+  visibleRoles(view: ICompanyView, showingEntire: boolean): Array<IRoleView> {
+    return showingEntire ? view.roles : view.roles.filter((role) => role.showOnShort);
+  }
+
+  companySkills(role: IRole, _skillByName: Map<string, ISkill>): Array<ISkill> {
+    return (role.skills ?? [])
       .map((name: string) => {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         return this.skillByName.get(name.toLowerCase())!;
@@ -132,7 +159,7 @@ export class History {
     return (a - b) * factor;
   }
 
-  private toggleHighlights(company: ICompanyView): void {
-    company.showingHighlights = !company.showingHighlights;
+  private toggleHighlights(role: IRoleView): void {
+    role.showingHighlights = !role.showingHighlights;
   }
 }

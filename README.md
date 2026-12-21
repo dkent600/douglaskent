@@ -78,7 +78,7 @@ writing changes back to `src/static/resume.json`. Edit, save, then commit the fi
 
 | Tab | Edits |
 | --- | --- |
-| Companies | `work` -- add, duplicate, delete, reorder (order is display order, and the first three sit above the "Show the whole history" fold), plus highlights and per-company skills |
+| Companies | `work` -- add, duplicate, delete, reorder (order is display order, and the first three sit above the "Show the whole history" fold), plus highlights and per-role skills; split a company into several positions, and add, reorder or delete them |
 | Skills | `skills` -- name, priority, url, categories, aliases, hide |
 | Categories | `skillCategories` -- add, rename, reorder, delete |
 
@@ -89,6 +89,15 @@ non-null assertion and would otherwise render nothing for it. Renaming a categor
 every skill that uses it, and a skill or category cannot be deleted while something still
 references it. Softer problems -- a category no skill uses, a name claimed by two skills, an
 out-of-shape date -- are **warnings** and do not block a save.
+
+A company where more than one role was held can carry a `positions` array instead of the role
+fields (see `schema.json` and `resume-work.ts`). Each position has its own id, title, dates,
+website, summary, highlights and skills; the company keeps its name and the `personal`, `contract`
+and `remote` flags. The page names the company once and lists the positions beneath it. Everything
+generated from `resume.json` -- the text and Word documents, the JSON-LD and the LinkedIn fields --
+reads positions through `workRoles`, which flattens them into one role each, so those outputs treat
+a position exactly as they treat a single-role company. "Split into positions" in the editor keeps
+the entry's id on the role, so anything that refers to it by id still resolves.
 
 Dates are `YYYY-MM`, except `endDate`, which also accepts `Present` (any casing) for an ongoing
 role. Nothing parses either field -- the view interpolates them as text -- so an odd value is

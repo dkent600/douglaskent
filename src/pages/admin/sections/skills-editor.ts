@@ -1,6 +1,6 @@
 import { customElement } from "aurelia";
 
-import { adminStore, type IEditableCompany, type IEditableSkill, type ISkillUse } from "../admin-store";
+import { adminStore, type IEditableRole, type IEditableSkill, type ISkillUse } from "../admin-store";
 
 import template from "./skills-editor.html";
 
@@ -134,8 +134,8 @@ export class SkillsEditor {
   }
 
   /** Dates as the companies tab shows them. */
-  dates(company: IEditableCompany): string {
-    return [company.startDate, company.endDate].filter(Boolean).join(" – ");
+  dates(role: IEditableRole): string {
+    return [role.startDate, role.endDate].filter(Boolean).join(" – ");
   }
 
   remove(skill: IEditableSkill): void {

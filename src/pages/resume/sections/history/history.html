@@ -1,62 +1,86 @@
 <template as-custom-element="company">
   <bindable name="company"></bindable>
+  <bindable name="roles"></bindable>
   <bindable name="companySkills"></bindable>
   <bindable name="index"></bindable>
   <bindable name="expanded"></bindable>
   <bindable name="toggleHighlights"></bindable>
-  <div class="company">
-    <h5 class="company-position">${company.position}</h5>
-    <div class="company-name" if.bind="!company.website">${company.company}</div>
-    <div class="company-name" else>
-      <a href.bind="company.website" target="_blank" rel="noopener noreferrer">${company.company}</a>
-    </div>
-    <!-- <span class="separator"><i class="fa fa-angle-double-right"></i></span> -->
-    <span class="separator">&bull;</span>
-    <span class="company-date">${company.startDate} to ${company.endDate}</span>
-    <!-- <span class="company-icons">
-      <span if.bind="company.remote" class="remote">&nbsp;
-        <i class="fa-solid fa-phone" data-toggle="tooltip" data-placement="bottom" title="Worked Remotely"></i>
-      </span>
-      <span if.bind="company.contract" class="contract">&nbsp;
-        <i class="fa-solid fa-handshake" data-toggle="tooltip" data-placement="bottom" title="Contract"></i>
-      </span>
-      <span if.bind="company.personal" class="personal">&nbsp;
-        <i class="fa-solid fa-user" data-toggle="tooltip" data-placement="bottom" title="Personal Project"></i>
-      </span>
-    </span> -->
-    <div class="company-summary" innerhtml.bind="company.summary | sanitizeHTML"></div>
-
-    <div resume-type="complete" class="company-skills">
-      <span repeat.for="skill of companySkills(company)">
-        <span if.bind="skill">
-          <span if.bind="skill.url" class="badge badge-pill skill-name">
-            <a href.bind="skill.url" target="_blank" rel="noopener noreferrer">${skill.name}</a>
-          </span>
-          <span else class="badge badge-pill skill-name">${skill.name}</span>
+  <!--
+    `company` is the view from `History`: the resume entry under `company.company`, and its
+    roles. A single-role company renders exactly as it always has -- title, then the company
+    name linked to its website, then the dates. A company holding several roles is named once,
+    as the entry's heading, and each role beneath it takes a subordinate heading and links its
+    own website (its repository) in the company name's place.
+  -->
+  <div class="company ${company.grouped ? 'company-grouped' : ''}">
+    <h5 class="company-group-name" if.bind="company.grouped">
+      <a if.bind="company.company.website" href.bind="company.company.website" target="_blank"
+        rel="noopener noreferrer">${company.company.company}</a>
+      <template else>${company.company.company}</template>
+    </h5>
+    <div class="company-role" repeat.for="role of roles">
+      <h6 class="company-position" if.bind="company.grouped">${role.position}</h6>
+      <h5 class="company-position" else>${role.position}</h5>
+      <template if.bind="company.grouped">
+        <div class="company-name" if.bind="role.website">
+          <a href.bind="role.website" target="_blank" rel="noopener noreferrer">${role.websiteLabel}</a>
+        </div>
+        <span class="separator" if.bind="role.website">&bull;</span>
+      </template>
+      <template else>
+        <div class="company-name" if.bind="!role.website">${company.company.company}</div>
+        <div class="company-name" else>
+          <a href.bind="role.website" target="_blank" rel="noopener noreferrer">${company.company.company}</a>
+        </div>
+        <!-- <span class="separator"><i class="fa fa-angle-double-right"></i></span> -->
+        <span class="separator">&bull;</span>
+      </template>
+      <span class="company-date">${role.startDate} to ${role.endDate}</span>
+      <!-- <span class="company-icons">
+        <span if.bind="company.company.remote" class="remote">&nbsp;
+          <i class="fa-solid fa-phone" data-toggle="tooltip" data-placement="bottom" title="Worked Remotely"></i>
         </span>
-        <span else>
-          <span class="badge badge-pill skill-name">[Not Found]</span>
+        <span if.bind="company.company.contract" class="contract">&nbsp;
+          <i class="fa-solid fa-handshake" data-toggle="tooltip" data-placement="bottom" title="Contract"></i>
         </span>
-      </span>
-    </div>
+        <span if.bind="company.company.personal" class="personal">&nbsp;
+          <i class="fa-solid fa-user" data-toggle="tooltip" data-placement="bottom" title="Personal Project"></i>
+        </span>
+      </span> -->
+      <div class="company-summary" innerhtml.bind="role.summary | sanitizeHTML"></div>
 
-    <div resume-type="complete" if.bind="company.highlights.length">
-      <div class="highlights">
-        <a class="show-link" data-toggle="collapse" external href="#highlights_${index}" aria-expanded="false"
-          aria-controls="highlights_${index}" click.trigger="toggleHighlights(company)">
-          <span>Highlights
-            <i class="fa-solid ${company.showingHighlights ? 'fa-angles-up' : 'fa-angles-down'}"></i>
+      <div resume-type="complete" class="company-skills">
+        <span repeat.for="skill of companySkills(role)">
+          <span if.bind="skill">
+            <span if.bind="skill.url" class="badge badge-pill skill-name">
+              <a href.bind="skill.url" target="_blank" rel="noopener noreferrer">${skill.name}</a>
+            </span>
+            <span else class="badge badge-pill skill-name">${skill.name}</span>
           </span>
-        </a>
+          <span else>
+            <span class="badge badge-pill skill-name">[Not Found]</span>
+          </span>
+        </span>
+      </div>
 
-        <div class="collapse ${expanded ? 'show' : ''} fade" id="highlights_${index}">
-          <ul>
-            <li repeat.for="highlight of company.highlights">
-              <div class="collapsible-body">
-                <span innerhtml.bind="highlight | sanitizeHTML"></span>
-              </div>
-            </li>
-          </ul>
+      <div resume-type="complete" if.bind="role.highlights.length">
+        <div class="highlights">
+          <a class="show-link" data-toggle="collapse" external href="#highlights_${index}_${$index}" aria-expanded="false"
+            aria-controls="highlights_${index}_${$index}" click.trigger="toggleHighlights(role)">
+            <span>Highlights
+              <i class="fa-solid ${role.showingHighlights ? 'fa-angles-up' : 'fa-angles-down'}"></i>
+            </span>
+          </a>
+
+          <div class="collapse ${expanded ? 'show' : ''} fade" id="highlights_${index}_${$index}">
+            <ul>
+              <li repeat.for="highlight of role.highlights">
+                <div class="collapsible-body">
+                  <span innerhtml.bind="highlight | sanitizeHTML"></span>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -70,8 +94,8 @@
   </h3>
   <div class="content">
     <div repeat.for="company of companiesAboveToggle">
-      <company company.bind="company" index.bind="$index" company-skills.bind="companySkills.bind($parent)"
-        expanded.bind="expanded" toggle-highlights.bind="toggleHighlights">
+      <company company.bind="company" roles.bind="visibleRoles(company, showingEntireHistory)" index.bind="$index"
+        company-skills.bind="companySkills.bind($parent)" expanded.bind="expanded" toggle-highlights.bind="toggleHighlights">
       </company>
     </div>
 
@@ -95,8 +119,8 @@
 
     <div id="allCompanies">
       <div repeat.for="company of companiesBelowToggle">
-        <company company.bind="company" index.bind="$index + toggleAfterIndex"
-          company-skills.bind="companySkills.bind($parent)" expanded.bind="expanded"
+        <company company.bind="company" roles.bind="visibleRoles(company, showingEntireHistory)"
+          index.bind="$index + toggleAfterIndex" company-skills.bind="companySkills.bind($parent)" expanded.bind="expanded"
           toggle-highlights.bind="toggleHighlights">
         </company>
       </div>

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
 import { stripHtml } from "./resume-text";
+import { workRoles } from "./resume-work";
 import { SUMMARY_KEYS } from "./src/stores/resume-store";
 
 /**
@@ -762,11 +763,17 @@ export function buildResumeContent(
   sections.push({ id: "skills", heading: "Skills and Technologies", entries: grouped });
 
   /**
-   * Sorted by start date, newest first. The array order in `resume.json` is the page's
-   * display grouping -- professional work, then personal projects -- so it is not
-   * chronological and sorting is required rather than cosmetic.
+   * One entry per role, sorted by start date, newest first. The array order in
+   * `resume.json` is the page's display grouping -- professional work, then personal
+   * projects -- so it is not chronological and sorting is required rather than cosmetic.
+   *
+   * A company that holds several `positions` contributes one entry for each, every one
+   * carrying the company's name on its company/dates line. That is how two Microsoft roles
+   * have always read here, and it keeps each role a `Heading2` of its own in the Word
+   * outline. Positions of one company with the same start date stay together, in the order
+   * the company lists them, because ties keep source order.
    */
-  const work: Array<Record<string, any>> = Array.isArray(resume.work) ? resume.work : [];
+  const work = workRoles(resume.work);
   const chronological = work
     .map((entry, index) => ({ entry, index }))
     .sort((a, b) => {
@@ -787,14 +794,14 @@ export function buildResumeContent(
   const casingVariants = new Set<string>();
   const jobs: Array<Entry> = [];
 
-  for (const { entry, index } of chronological) {
+  for (const { entry } of chronological) {
     const blocks: Array<Block> = [];
 
     const position = clean(entry.position);
-    if (position === "") warnings.add(`work[${index}] has no position`);
+    if (position === "") warnings.add(`${entry.path} has no position`);
 
-    const start = typeof entry.startDate === "string" ? formatMonth(entry.startDate, `work[${index}].startDate`, warnings) : "";
-    const end = isOpenEnded(entry.endDate) ? "Present" : formatMonth(String(entry.endDate), `work[${index}].endDate`, warnings);
+    const start = typeof entry.startDate === "string" ? formatMonth(entry.startDate, `${entry.path}.startDate`, warnings) : "";
+    const end = isOpenEnded(entry.endDate) ? "Present" : formatMonth(String(entry.endDate), `${entry.path}.endDate`, warnings);
     const company = clean(entry.company);
 
     /**
@@ -838,7 +845,7 @@ export function buildResumeContent(
       if (text === "") continue;
 
       if (rendered.has(text)) {
-        warnings.add(`work[${index}] lists "${text}" more than once; rendered once`);
+        warnings.add(`${entry.path} lists "${text}" more than once; rendered once`);
         continue;
       }
       rendered.add(text);
@@ -847,7 +854,7 @@ export function buildResumeContent(
       const match = exact ?? skillIndex.lowercased.get(raw.toLowerCase());
 
       if (match === undefined) {
-        warnings.add(`work[${index}] lists "${text}", which matches no name or alias in skills[]; ordered last`);
+        warnings.add(`${entry.path} lists "${text}", which matches no name or alias in skills[]; ordered last`);
       } else if (exact === undefined) {
         casingVariants.add(`"${raw}" (skills[] spells it "${String(match.name)}")`);
       }

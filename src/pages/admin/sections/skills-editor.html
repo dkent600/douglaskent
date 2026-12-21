@@ -40,8 +40,8 @@
           <!-- Company first: positions can contain commas ("Developer, Team Lead"). The number is the companies tab's. -->
           <li repeat.for="use of uses">
             <span class="hint">${use.ordinal}.</span>
-            ${use.company.company || '(no company)'} &mdash; ${use.company.position || '(no position)'}
-            <span class="hint">&middot; ${dates(use.company)}</span>
+            ${use.company.company || '(no company)'} &mdash; ${use.role.position || '(no position)'}
+            <span class="hint">&middot; ${dates(use.role)}</span>
             <span class="hint" if.bind="use.via"> &middot; as &ldquo;${use.via}&rdquo;</span>
           </li>
         </ul>

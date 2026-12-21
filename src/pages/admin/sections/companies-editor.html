@@ -12,7 +12,8 @@
         <span class="ordinal">${$index + 1}</span>
         <button type="button" class="title" click.trigger="toggle($index)">
           <strong>${company.company || '(unnamed)'}</strong>
-          <span class="meta">${company.position} &middot; ${summarise(company)}</span>
+          <span class="meta" if.bind="!company.positions">${company.position} &middot; ${summarise(company)}</span>
+          <span class="meta" else>${company.positions.length} ${company.positions.length === 1 ? 'position' : 'positions'} &middot; ${span(company)}</span>
         </button>
         <span class="row-tools">
           <button type="button" title="Move to top" click.trigger="moveToTop($index)" disabled.bind="$index === 0">⤒</button>
@@ -37,19 +38,10 @@
         <p class="hint">id: <code>${company.id || '(none)'}</code></p>
 
         <div class="grid">
-          <label>Company
+          <label class="wide">Company
             <input type="text" value.bind="company.company & debounce:150" input.trigger="store.touch()">
           </label>
-          <label>Position
-            <input type="text" value.bind="company.position & debounce:150" input.trigger="store.touch()">
-          </label>
-          <label>Start (YYYY-MM)
-            <input type="text" placeholder="2020-08" value.bind="company.startDate & debounce:150" input.trigger="store.touch()">
-          </label>
-          <label>End (YYYY-MM or Present)
-            <input type="text" placeholder="2022-11 or Present" value.bind="company.endDate & debounce:150" input.trigger="store.touch()">
-          </label>
-          <label class="wide">Website
+          <label class="wide" if.bind="company.positions">Company website <span class="hint">optional; each position has its own</span>
             <input type="url" value.bind="company.website & debounce:150" input.trigger="store.touch()">
           </label>
         </div>
@@ -60,56 +52,44 @@
           <label><input type="checkbox" checked.bind="company.personal" change.trigger="store.touch()"> Personal</label>
         </div>
 
-        <label class="block">Summary <span class="hint">markdown</span>
-          <textarea rows="4" value.bind="company.summary & debounce:150" input.trigger="store.touch()"></textarea>
-        </label>
+        <!--
+          A single-role company holds its role's fields itself, so the role editor is bound
+          to the company. One holding several positions gets an editor per position.
+        -->
+        <template if.bind="!company.positions">
+          <role-editor role.bind="company"></role-editor>
+          <p class="hint">
+            Held more than one role here?
+            <button type="button" click.trigger="store.splitIntoPositions(company)">Split into positions</button>
+            &mdash; this role becomes the first position and keeps its id.
+          </p>
+        </template>
 
-        <section class="sub">
-          <h4>Highlights <span class="hint">markdown, one per bullet</span></h4>
-          <!--
-            Repeats over an index range, not over the strings. Iterating the array itself
-            means every keystroke replaces the string at that index, the repeater treats
-            it as a changed item, and it destroys and rebuilds the textarea being typed
-            into -- which throws away the focus and the character. Iterating the length
-            keeps the view alive: assigning to `highlights[i]` is an index write, which
-            Aurelia does not observe, while add/remove/reorder go through push/splice and
-            do change the length, so the list still rebuilds when it should.
-          -->
-          <div class="highlight" repeat.for="i of company.highlights.length">
-            <textarea rows="2" value.bind="company.highlights[i] & debounce:150" input.trigger="store.touch()"></textarea>
-            <span class="row-tools">
-              <button type="button" title="Move up" click.trigger="moveHighlight(company, i, -1)" disabled.bind="i === 0">↑</button>
-              <button type="button" title="Move down" click.trigger="moveHighlight(company, i, 1)" disabled.bind="i === company.highlights.length - 1">↓</button>
-              <button type="button" class="danger" click.trigger="removeHighlight(company, i)">✕</button>
-            </span>
-          </div>
-          <button type="button" click.trigger="addHighlight(company)">Add highlight</button>
-        </section>
-
-        <section class="sub">
-          <h4>Skills <span class="hint">chosen from the skills list &mdash; a name that is not on it renders as nothing</span></h4>
-          <!--
-            These read `company.skills` directly rather than calling a view-model method.
-            A method call is only re-evaluated when its *arguments* change -- Aurelia does
-            not track what the method body reads -- so `hasSkill(company, name)` never
-            updated after a click. An array method with a lambda is observed against the
-            array itself, so toggling re-renders. The comparison stays case-insensitive
-            because the data is full of "Javascript"/"JavaScript" style mismatches.
-          -->
-          <div class="unknown" if.bind="company.skills.filter(n => !isKnown(n)).length">
-            <strong>Unresolved</strong>
-            <span class="hint">&mdash; not in the skills list, so the resume shows nothing for it. Click to remove.</span>
-            <button type="button" class="chip danger" repeat.for="name of company.skills.filter(n => !isKnown(n))"
-              click.trigger="removeSkill(company, name)" title="Remove">
-              ${name} ✕
-            </button>
-          </div>
-          <div class="chips">
-            <button type="button" class="chip ${company.skills.some(s => s.toLowerCase() === name.toLowerCase()) ? 'is-on' : ''}"
-              repeat.for="name of store.selectableSkillNames" click.trigger="toggleSkill(company, name)">
-              ${name}
-            </button>
-          </div>
+        <section class="sub positions" else>
+          <h4>Positions <span class="hint">newest first; shown under one company heading</span></h4>
+          <button type="button" class="primary" click.trigger="store.addPosition(company)">Add position</button>
+          <ol class="rows">
+            <li repeat.for="position of company.positions" class="row is-open">
+              <div class="row-head">
+                <span class="ordinal">${$index + 1}</span>
+                <span class="title">
+                  <strong>${position.position || '(untitled position)'}</strong>
+                  <span class="meta">${summarise(position)}</span>
+                </span>
+                <span class="row-tools">
+                  <button type="button" title="Move up" click.trigger="store.movePosition(company, $index, -1)" disabled.bind="$index === 0">↑</button>
+                  <button type="button" title="Move down" click.trigger="store.movePosition(company, $index, 1)"
+                    disabled.bind="$index === company.positions.length - 1">↓</button>
+                  <button type="button" class="danger" title="${company.positions.length === 1 ? 'A company needs at least one position' : 'Delete position'}"
+                    click.trigger="store.deletePosition(company, $index)" disabled.bind="company.positions.length === 1">Delete</button>
+                </span>
+              </div>
+              <div class="row-body">
+                <p class="hint">id: <code>${position.id || '(none)'}</code></p>
+                <role-editor role.bind="position"></role-editor>
+              </div>
+            </li>
+          </ol>
         </section>
       </div>
     </li>

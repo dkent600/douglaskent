@@ -1,10 +1,11 @@
 import { customElement } from "aurelia";
 
-import { adminStore, type IEditableCompany } from "../admin-store";
+import { adminStore, type IEditableCompany, type IEditableRole, rolesOf } from "../admin-store";
 
 import template from "./companies-editor.html";
+import { RoleEditor } from "./role-editor";
 
-@customElement({ name: "companies-editor", template })
+@customElement({ name: "companies-editor", template, dependencies: [RoleEditor] })
 export class CompaniesEditor {
   readonly store = adminStore;
 
@@ -50,68 +51,20 @@ export class CompaniesEditor {
     this.editing = this.editing === index ? 0 : this.editing;
   }
 
-  // ------------------------------------------------------------- highlights
-
-  addHighlight(company: IEditableCompany): void {
-    (company.highlights ??= []).push("");
-    this.store.touch();
-  }
-
-  removeHighlight(company: IEditableCompany, index: number): void {
-    company.highlights?.splice(index, 1);
-    this.store.touch();
-  }
-
-  moveHighlight(company: IEditableCompany, index: number, delta: number): void {
-    const highlights = company.highlights;
-    if (!highlights) {
-      return;
-    }
-    const target = index + delta;
-    if (target < 0 || target >= highlights.length) {
-      return;
-    }
-    const [highlight] = highlights.splice(index, 1);
-    highlights.splice(target, 0, highlight);
-    this.store.touch();
-  }
-
-  // ----------------------------------------------------------------- skills
-
-  /**
-   * `work[].skills` are names the resume resolves against the skill list, so they are
-   * only ever chosen from that list rather than typed.
-   */
-  toggleSkill(company: IEditableCompany, name: string): void {
-    const skills = (company.skills ??= []);
-    const at = skills.findIndex((existing) => existing.toLowerCase() === name.toLowerCase());
-    if (at >= 0) {
-      skills.splice(at, 1);
-    } else {
-      skills.push(name);
-    }
-    this.store.touch();
-  }
-
-  /**
-   * Called from the template inside an array lambda rather than on its own: the array
-   * drives re-evaluation, this only decides the answer.
-   */
-  isKnown(name: string): boolean {
-    return this.store.skillsByKey.has(name.toLowerCase());
-  }
-
-  removeSkill(company: IEditableCompany, name: string): void {
-    const skills = company.skills ?? [];
-    const at = skills.indexOf(name);
-    if (at >= 0) {
-      skills.splice(at, 1);
-      this.store.touch();
-    }
-  }
-
-  summarise(company: IEditableCompany): string {
-    const dates = [company.startDate, company.endDate].filter(Boolean).join(" – ");
+  summarise(role: IEditableRole): string {
+    const dates = [role.startDate, role.endDate].filter(Boolean).join(" – ");
     return dates || "no dates";
+  }
+
+  /** The months a company's positions cover, from the earliest start to the latest end. */
+  span(company: IEditableCompany): string {
+    const roles = rolesOf(company);
+    const starts = roles
+      .map((role) => role.startDate)
+      .filter(Boolean)
+      .sort();
+    const ends = roles.map((role) => role.endDate).filter(Boolean);
+    const end = ends.find((value) => /^present$/i.test(value)) ?? ends.sort().at(-1);
+    return [starts[0], end].filter(Boolean).join(" – ") || "no dates";
   }
 }

@@ -1,4 +1,5 @@
 import { stripHtml } from "./resume-text";
+import { workRoles } from "./resume-work";
 
 /**
  * Turns `resume.json` plus `linkedin.config.json` into the set of LinkedIn fields, each with
@@ -522,7 +523,13 @@ export function generate(resume: Json, rawConfig: unknown): IGenerated {
   const config = validateConfig(rawConfig);
   const notes: Array<string> = [];
 
-  const work: Array<Json> = Array.isArray(resume.work) ? resume.work : [];
+  /**
+   * Roles, not companies. A company holding several `positions` contributes one per
+   * position, each keeping its own id, so a group in `linkedin.config.json` names positions
+   * exactly as it names single-role entries, and a company split into positions after a
+   * group was written still resolves.
+   */
+  const work: Array<Json> = workRoles(resume.work);
   const skills: Array<Json> = Array.isArray(resume.skills) ? resume.skills : [];
   const basics: Json = isObject(resume.basics) ? resume.basics : {};
   const citizenship: Array<Json> = Array.isArray(resume.citizenship) ? resume.citizenship : [];

@@ -12,6 +12,26 @@
  */
 import type { ILogger } from "aurelia";
 
+/**
+ * One role: what a single-role company holds directly, and what each element of a
+ * company's `positions` holds. See `resume-work.ts` for the shape of `work[]`.
+ */
+export interface IEditableRole {
+  /** As `IEditableCompany.id`: minted once by `newWorkId`, never edited, never reused. */
+  id?: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  summary?: string;
+  website?: string;
+  remote?: boolean;
+  contract?: boolean;
+  highlights?: Array<string>;
+  skills?: Array<string>;
+  showOnShort?: boolean;
+  notable?: boolean;
+}
+
 export interface IEditableCompany {
   /**
    * Permanent, opaque and not editable. Minted by `newWorkId` when the entry is created and
@@ -25,9 +45,13 @@ export interface IEditableCompany {
    */
   id?: string;
   company: string;
-  position: string;
-  startDate: string;
-  endDate: string;
+  /**
+   * The role fields, present on a single-role company and absent on one that holds
+   * `positions`, where each position carries its own.
+   */
+  position?: string;
+  startDate?: string;
+  endDate?: string;
   summary?: string;
   website?: string;
   remote?: boolean;
@@ -35,7 +59,20 @@ export interface IEditableCompany {
   personal?: boolean;
   highlights?: Array<string>;
   skills?: Array<string>;
+  showOnShort?: boolean;
+  notable?: boolean;
+  /** Several roles at this company, each with its own title and dates. */
+  positions?: Array<IEditableRole>;
 }
+
+/**
+ * The roles a company holds: its `positions`, or the company itself when it holds one role.
+ * The editor's counterpart to `positionsOf` in `resume-work.ts`, typed for editing.
+ */
+export const rolesOf = (company: IEditableCompany): Array<IEditableRole> => company.positions ?? [company as IEditableRole];
+
+/** The fields that move from a company onto its first position when it is split. */
+const ROLE_FIELDS = ["position", "startDate", "endDate", "summary", "website", "highlights", "skills", "showOnShort", "notable"] as const;
 
 export interface IEditableSkill {
   name: string;
@@ -46,9 +83,10 @@ export interface IEditableSkill {
   hide?: boolean;
 }
 
-/** One work entry that lists a skill. See `AdminStore.positionsUsingSkill`. */
+/** One role that lists a skill. See `AdminStore.positionsUsingSkill`. */
 export interface ISkillUse {
   company: IEditableCompany;
+  role: IEditableRole;
   ordinal: number;
   via: string | null;
 }
@@ -297,6 +335,9 @@ export class AdminStore {
     const copy = structuredClone(this.companies[index]);
     copy.company = `${copy.company} (copy)`;
     copy.id = newWorkId();
+    for (const position of copy.positions ?? []) {
+      position.id = newWorkId();
+    }
     this.companies.splice(index + 1, 0, copy);
     this.touch();
   }
@@ -323,6 +364,60 @@ export class AdminStore {
   public moveCompanyToTop(index: number): void {
     const [company] = this.companies.splice(index, 1);
     this.companies.unshift(company);
+    this.touch();
+  }
+
+  // ---------------------------------------------------------------- positions
+
+  /**
+   * Turns a single-role company into one holding `positions`, its role becoming the first.
+   *
+   * The role keeps the entry's id and the company is given a new one. Whatever already
+   * refers to the entry by id -- a group in `linkedin.config.json`, a JSON-LD node -- means
+   * the role, which is the part that has a title and dates, so that is what the id stays
+   * with. `remote`, `contract` and `personal` stay on the company, which positions inherit.
+   */
+  public splitIntoPositions(company: IEditableCompany): void {
+    if (company.positions) {
+      return;
+    }
+    const { position = "", startDate = "", endDate = "", summary, website, highlights, skills, showOnShort, notable } = company;
+    const role: IEditableRole = { id: company.id, position, startDate, endDate, summary, website, highlights, skills, showOnShort, notable };
+    /** `JSON.stringify` drops the undefined ones, so a field the role never had is not written. */
+    for (const field of ROLE_FIELDS) {
+      company[field] = undefined;
+    }
+    company.id = newWorkId();
+    company.positions = [role];
+    this.touch();
+  }
+
+  /** Newest first, as roles are listed, so a new one goes on top with a fresh id. */
+  public addPosition(company: IEditableCompany): void {
+    (company.positions ??= []).unshift({ id: newWorkId(), position: "", startDate: "", endDate: "", summary: "", highlights: [], skills: [] });
+    this.touch();
+  }
+
+  /**
+   * The last position cannot be deleted: a company with an empty `positions` array has no
+   * role at all, which the schema rejects. Delete the company instead.
+   */
+  public deletePosition(company: IEditableCompany, index: number): void {
+    if (!company.positions || company.positions.length <= 1) {
+      return;
+    }
+    company.positions.splice(index, 1);
+    this.touch();
+  }
+
+  public movePosition(company: IEditableCompany, index: number, delta: number): void {
+    const positions = company.positions;
+    const target = index + delta;
+    if (!positions || target < 0 || target >= positions.length) {
+      return;
+    }
+    const [position] = positions.splice(index, 1);
+    positions.splice(target, 0, position);
     this.touch();
   }
 
@@ -389,8 +484,8 @@ export class AdminStore {
   public renameSkillReferences(from: string, to: string): number {
     const fromKey = from.toLowerCase();
     let changed = 0;
-    for (const company of this.companies) {
-      const skills = company.skills;
+    for (const role of this.companies.flatMap(rolesOf)) {
+      const skills = role.skills;
       if (!skills) {
         continue;
       }
@@ -408,20 +503,20 @@ export class AdminStore {
     return changed;
   }
 
-  /** Companies whose `skills` name this exact string, by name or alias. */
+  /** Companies with a role whose `skills` name this exact string, by name or alias. */
   public companiesUsingName(name: string): Array<string> {
     const key = name.toLowerCase();
-    return this.companies.filter((company) => (company.skills ?? []).some((existing) => existing.toLowerCase() === key)).map((company) => company.company);
+    return this.companies.filter((company) => rolesOf(company).some((role) => (role.skills ?? []).some((existing) => existing.toLowerCase() === key))).map((company) => company.company);
   }
 
   public companiesUsingSkill(skill: IEditableSkill): Array<string> {
     const keys = new Set([skill.name.toLowerCase(), ...(skill.aliases ?? []).map((alias) => alias.toLowerCase())]);
-    return this.companies.filter((company) => (company.skills ?? []).some((name) => keys.has(name.toLowerCase()))).map((company) => company.company);
+    return this.companies.filter((company) => rolesOf(company).some((role) => (role.skills ?? []).some((name) => keys.has(name.toLowerCase())))).map((company) => company.company);
   }
 
   /**
-   * The work entries that list this skill, by name or by any alias, in `work[]` order.
-   * `ordinal` is the entry's number on the companies tab, which is what tells apart two
+   * The roles that list this skill, by name or by any alias, in `work[]` order.
+   * `ordinal` is the company's number on the companies tab, which is what tells apart two
    * entries with the same company, position and dates. `via` is the alias as the entry
    * spells it when that is what matched, and null when the entry uses the name. Matching
    * ignores case, as `History` does.
@@ -431,13 +526,15 @@ export class AdminStore {
     const aliases = new Set((skill.aliases ?? []).map((alias) => alias.toLowerCase()));
     const uses: Array<ISkillUse> = [];
     this.companies.forEach((company, index) => {
-      const listed = company.skills ?? [];
-      if (listed.some((entry) => entry.toLowerCase() === name)) {
-        uses.push({ company, ordinal: index + 1, via: null });
-      } else {
-        const alias = listed.find((entry) => aliases.has(entry.toLowerCase()));
-        if (alias !== undefined) {
-          uses.push({ company, ordinal: index + 1, via: alias });
+      for (const role of rolesOf(company)) {
+        const listed = role.skills ?? [];
+        if (listed.some((entry) => entry.toLowerCase() === name)) {
+          uses.push({ company, role, ordinal: index + 1, via: null });
+        } else {
+          const alias = listed.find((entry) => aliases.has(entry.toLowerCase()));
+          if (alias !== undefined) {
+            uses.push({ company, role, ordinal: index + 1, via: alias });
+          }
         }
       }
     });
@@ -483,12 +580,13 @@ export class AdminStore {
 
     /**
      * Counted up front so both entries in a colliding pair are reported, rather than only
-     * whichever one is reached second.
+     * whichever one is reached second. Company and position ids are one space: a position
+     * is referred to by id exactly as a single-role company is.
      */
     const idCounts = new Map<string, number>();
-    for (const company of this.companies) {
-      if (company.id) {
-        idCounts.set(company.id, (idCounts.get(company.id) ?? 0) + 1);
+    for (const holder of this.companies.flatMap((company) => [company, ...(company.positions ?? [])])) {
+      if (holder.id) {
+        idCounts.set(holder.id, (idCounts.get(holder.id) ?? 0) + 1);
       }
     }
 
@@ -508,30 +606,44 @@ export class AdminStore {
       } else if ((idCounts.get(company.id) ?? 0) > 1) {
         issues.push({ level: "error", message: `${label}: shares its id "${company.id}" with another entry` });
       }
-      if (!company.position.trim()) {
-        issues.push({ level: "error", message: `${label}: position is required` });
+      if (company.positions?.length === 0) {
+        issues.push({ level: "error", message: `${label}: holds no positions` });
       }
-      for (const [field, value] of [
-        ["startDate", company.startDate],
-        ["endDate", company.endDate],
-      ] as const) {
-        /**
-         * A warning, not an error. Nothing parses these -- the view interpolates them
-         * as text -- and the real resume deliberately carries "2017-09 (intermittent)".
-         * Worth flagging for consistency, not worth blocking a save over.
-         */
-        const allowsPresent = field === "endDate";
-        if (!MONTH.test(value) && !(allowsPresent && PRESENT.test(value))) {
-          issues.push({ level: "warning", message: `${label}: ${field} is not YYYY-MM${allowsPresent ? ' or "Present"' : ""} ("${value}")` });
+      for (const role of rolesOf(company)) {
+        /** A position is named by its title as well, since its company has several. */
+        const where = company.positions ? `${label} — ${role.position || "(untitled position)"}` : label;
+        if (company.positions) {
+          if (!role.id?.trim()) {
+            issues.push({ level: "error", message: `${where}: has no id` });
+          } else if ((idCounts.get(role.id) ?? 0) > 1) {
+            issues.push({ level: "error", message: `${where}: shares its id "${role.id}" with another entry` });
+          }
         }
-      }
-      /**
-       * The resume resolves these with a non-null assertion, so an unknown name renders
-       * `undefined` rather than failing loudly. Treat it as a hard error here instead.
-       */
-      for (const name of company.skills ?? []) {
-        if (!byKey.has(name.toLowerCase())) {
-          issues.push({ level: "error", message: `${label}: references unknown skill "${name}"` });
+        if (!(role.position ?? "").trim()) {
+          issues.push({ level: "error", message: `${where}: position is required` });
+        }
+        for (const [field, value] of [
+          ["startDate", role.startDate ?? ""],
+          ["endDate", role.endDate ?? ""],
+        ] as const) {
+          /**
+           * A warning, not an error. Nothing parses these -- the view interpolates them
+           * as text -- and the real resume deliberately carries "2017-09 (intermittent)".
+           * Worth flagging for consistency, not worth blocking a save over.
+           */
+          const allowsPresent = field === "endDate";
+          if (!MONTH.test(value) && !(allowsPresent && PRESENT.test(value))) {
+            issues.push({ level: "warning", message: `${where}: ${field} is not YYYY-MM${allowsPresent ? ' or "Present"' : ""} ("${value}")` });
+          }
+        }
+        /**
+         * The resume resolves these with a non-null assertion, so an unknown name renders
+         * `undefined` rather than failing loudly. Treat it as a hard error here instead.
+         */
+        for (const name of role.skills ?? []) {
+          if (!byKey.has(name.toLowerCase())) {
+            issues.push({ level: "error", message: `${where}: references unknown skill "${name}"` });
+          }
         }
       }
     }

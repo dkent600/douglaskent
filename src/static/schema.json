@@ -201,6 +201,78 @@
           "remote": {
             "type": "boolean",
             "description": "Work was performed remotely"
+          },
+          "positions": {
+            "type": "array",
+            "description": "Several roles held at this company, each with its own title and dates, shown under one company heading. When present, the role fields (position, startDate, endDate, website, summary, highlights, skills, showOnShort, notable) belong on each position rather than here; the company keeps id, company, website and the personal, contract and remote flags, which a position may override.",
+            "additionalItems": false,
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Permanent opaque identifier for the role, drawn from the same space as the company ids and unique across both. Assigned once at creation and never changed.",
+                  "pattern": "^[a-z0-9]{8}$"
+                },
+                "position": {
+                  "type": "string",
+                  "description": "e.g. Software Engineer"
+                },
+                "website": {
+                  "type": "string",
+                  "description": "The role's own link, such as its repository. Overrides the company's website."
+                },
+                "startDate": {
+                  "type": "string",
+                  "description": "Month the role began, YYYY-MM. e.g. 2026-05",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "endDate": {
+                  "type": "string",
+                  "description": "Month the role ended, YYYY-MM, or the literal \"present\" for a current role.",
+                  "pattern": "^(\\d{4}-\\d{2}|present)$"
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "Give an overview of your responsibilities in this role"
+                },
+                "highlights": {
+                  "type": "array",
+                  "description": "Specify multiple accomplishments",
+                  "additionalItems": false,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "showOnShort": {
+                  "type": "boolean",
+                  "description": "Visible when the resume is not extended. The company is shown when any of its positions is."
+                },
+                "notable": {
+                  "type": "boolean",
+                  "description": "Visible in the JSON-LD and LinkedIn selection"
+                },
+                "skills": {
+                  "type": "array",
+                  "description": "Skill names exercised in this role",
+                  "additionalItems": false,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contract": {
+                  "type": "boolean",
+                  "description": "Overrides the company's contract flag for this role"
+                },
+                "remote": {
+                  "type": "boolean",
+                  "description": "Overrides the company's remote flag for this role"
+                }
+              }
+            }
           }
         }
       }

@@ -5,6 +5,7 @@ import type { Plugin } from "vite";
 
 import { isOpenEnded, plainText, resumeLastUpdated, siteRoot } from "./resume-content";
 import { stripHtml } from "./resume-text";
+import { workRoles } from "./resume-work";
 import { SUMMARY_KEYS } from "./src/stores/resume-store";
 
 /**
@@ -70,7 +71,9 @@ interface Education {
   studyType?: string;
 }
 
+/** One role, as `workRoles` flattens it: a company with `positions` contributes one per position. */
 interface Work {
+  path: string;
   company?: string;
   position?: string;
   summary?: string;
@@ -249,8 +252,12 @@ export function buildPersonJsonLd(
    * source order breaking ties. The array in `resume.json` is the page's display grouping
    * -- professional work, then personal projects -- so it is not chronological and the
    * sort is required rather than cosmetic.
+   *
+   * One element per role. `workRoles` flattens a company's `positions`, so the two Butterfly
+   * roles, held under one company in `resume.json`, still publish as two nodes, each
+   * identified by its own repository.
    */
-  const work: Array<Work> = Array.isArray(resume.work) ? resume.work : [];
+  const work: Array<Work> = workRoles(resume.work);
 
   /**
    * `showOnShort` selects what reaches the graph, and it is the page's own selector rather
@@ -279,10 +286,10 @@ export function buildPersonJsonLd(
    * this whole shape exists to prevent -- so the build stops instead. Both projects have
    * repositories today; this guards the day one without a repository is promoted.
    */
-  for (const { entry, index } of published) {
+  for (const { entry } of published) {
     if (typeof entry.website !== "string" || entry.website.trim() === "") {
       throw new Error(
-        `resume-jsonld: work[${index}] ("${entry.company ?? ""}") is showOnShort but has no website, so it has no @id`,
+        `resume-jsonld: ${entry.path} ("${entry.company ?? ""}") is showOnShort but has no website, so it has no @id`,
       );
     }
   }
@@ -380,7 +387,7 @@ export function buildPersonJsonLd(
    * The cost, accepted knowingly: the name carries the engagement's framing as well as the
    * project, so the software is named "Independent Project (Human Lens)" rather than "Human
    * Lens". Deriving the bare project name would mean parsing `company`, and nothing in this
-   * file parses an identifier out of prose. And the two Butterfly entries -- the dApp and the
+   * file parses an identifier out of prose. And the two Butterfly roles -- the dApp and the
    * service behind it -- share one `company`, so two nodes with one name are told apart
    * solely by `@id` and `url`. A separate `project` field would fix both, at the price of a
    * resume schema change; that has not been made.
