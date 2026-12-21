@@ -7,7 +7,7 @@
       "url": "https://www.douglaskent.com/",
       "name": "Douglas Kent — Applied AI & Blockchain Software Engineer",
       "description": "Applied AI and blockchain software engineer who builds products end to end, from LLM applications to Web3 platforms. Hands-on technical leader and mentor.",
-      "dateModified": "2026-12-20T00:00:00Z",
+      "dateModified": "2026-12-21T00:00:00Z",
       "mainEntity": {
         "@id": "https://www.douglaskent.com/#douglas-kent"
       },
@@ -383,7 +383,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://github.com/dkent600/batch-take-profit",
       "url": "https://github.com/dkent600/batch-take-profit",
-      "name": "Independent Project (Butterfly)",
+      "name": "Applied Blockchain Software Engineer & Architect",
       "description": "Designed and built a cryptocurrency portfolio management web app that executes scaled take-profit sales across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supported by the Butterfly Crypto portfolio management service.",
       "keywords": [
         "DeFi",
@@ -403,7 +403,7 @@
       ],
       "author": {
         "@type": "Role",
-        "roleName": "Applied Blockchain Software Engineer & Architect (Web App)",
+        "roleName": "Butterfly Web App",
         "startDate": "2025-06",
         "endDate": "2025-09",
         "author": {
@@ -415,7 +415,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://github.com/dkent600/butterfly-services",
       "url": "https://github.com/dkent600/butterfly-services",
-      "name": "Independent Project (Butterfly)",
+      "name": "Applied Blockchain Software Engineer & Architect",
       "description": "Designed and built a REST API service supporting secure cryptocurrency exchange operations across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supports the Butterfly Crypto portfolio management web app.",
       "keywords": [
         "DeFi",
@@ -437,7 +437,7 @@
       ],
       "author": {
         "@type": "Role",
-        "roleName": "Applied Blockchain Software Engineer & Architect (REST API Service)",
+        "roleName": "Butterfly REST API Service",
         "startDate": "2025-06",
         "endDate": "2025-09",
         "author": {

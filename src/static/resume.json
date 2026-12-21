@@ -1827,13 +1827,13 @@
     },
     {
       "id": "9g95rq71",
-      "company": "Independent Project (Butterfly)",
+      "company": "Applied Blockchain Software Engineer & Architect",
       "remote": false,
       "personal": true,
       "positions": [
         {
           "id": "hedo001x",
-          "position": "Applied Blockchain Software Engineer & Architect (Web App)",
+          "position": "Butterfly Web App",
           "website": "https://github.com/dkent600/batch-take-profit",
           "startDate": "2025-06",
           "endDate": "2025-09",
@@ -1865,7 +1865,7 @@
         },
         {
           "id": "l1rl4agb",
-          "position": "Applied Blockchain Software Engineer & Architect (REST API Service)",
+          "position": "Butterfly REST API Service",
           "website": "https://github.com/dkent600/butterfly-services",
           "startDate": "2025-06",
           "endDate": "2025-09",

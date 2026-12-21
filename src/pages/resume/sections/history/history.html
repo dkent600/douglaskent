@@ -9,8 +9,8 @@
     `company` is the view from `History`: the resume entry under `company.company`, and its
     roles. A single-role company renders exactly as it always has -- title, then the company
     name linked to its website, then the dates. A company holding several roles is named once,
-    as the entry's heading, and each role beneath it takes a subordinate heading and links its
-    own website (its repository) in the company name's place.
+    as the entry's heading, and each role beneath it has the same linked name and dates line,
+    showing the position's name in the company name's place.
   -->
   <div class="company ${company.grouped ? 'company-grouped' : ''}">
     <h5 class="company-group-name" if.bind="company.grouped">
@@ -19,22 +19,14 @@
       <template else>${company.company.company}</template>
     </h5>
     <div class="company-role" repeat.for="role of roles">
-      <h6 class="company-position" if.bind="company.grouped">${role.position}</h6>
-      <h5 class="company-position" else>${role.position}</h5>
-      <template if.bind="company.grouped">
-        <div class="company-name" if.bind="role.website">
-          <a href.bind="role.website" target="_blank" rel="noopener noreferrer">${role.websiteLabel}</a>
-        </div>
-        <span class="separator" if.bind="role.website">&bull;</span>
-      </template>
-      <template else>
-        <div class="company-name" if.bind="!role.website">${company.company.company}</div>
-        <div class="company-name" else>
-          <a href.bind="role.website" target="_blank" rel="noopener noreferrer">${company.company.company}</a>
-        </div>
-        <!-- <span class="separator"><i class="fa fa-angle-double-right"></i></span> -->
-        <span class="separator">&bull;</span>
-      </template>
+      <h5 class="company-position" if.bind="!company.grouped">${role.position}</h5>
+      <let name.bind="company.grouped ? role.position : company.company.company"></let>
+      <div class="company-name" if.bind="!role.website">${name}</div>
+      <div class="company-name" else>
+        <a href.bind="role.website" target="_blank" rel="noopener noreferrer">${name}</a>
+      </div>
+      <!-- <span class="separator"><i class="fa fa-angle-double-right"></i></span> -->
+      <span class="separator">&bull;</span>
       <span class="company-date">${role.startDate} to ${role.endDate}</span>
       <!-- <span class="company-icons">
         <span if.bind="company.company.remote" class="remote">&nbsp;

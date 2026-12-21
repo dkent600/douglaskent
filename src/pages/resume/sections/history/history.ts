@@ -8,11 +8,8 @@ import template from "./history.html";
 /**
  * `showingHighlights` is view state rather than resume data, so it has no place in
  * resume.json. Layer it on here, where the template binds to it.
- *
- * `websiteLabel` is the link text for a role's own website under a company that holds
- * several roles. A single-role company links its name instead, so it never reads this.
  */
-type IRoleView = IRole & { showingHighlights: boolean; websiteLabel: string };
+type IRoleView = IRole & { showingHighlights: boolean };
 
 /**
  * A company and the roles held there.
@@ -31,9 +28,6 @@ interface ICompanyView {
   roles: Array<IRoleView>;
 }
 
-/** The address without its scheme or trailing slash, which is all a reader needs to see. */
-const websiteLabel = (url: string | undefined): string => (url ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-
 @customElement({ name: "history", template })
 export class History {
   @bindable expanded = false;
@@ -46,7 +40,7 @@ export class History {
   readonly skillByName: Map<string, ISkill> = new Map<string, ISkill>();
   readonly resumeStore = resolve(IResumeStore);
   readonly companies: Array<ICompanyView> = this.resumeStore.companies.map((company) => {
-    const roles = positionsOf(company).map((role) => ({ ...(role as IRole), showingHighlights: false, websiteLabel: websiteLabel(role.website) }));
+    const roles = positionsOf(company).map((role) => ({ ...(role as IRole), showingHighlights: false }));
     return { company, grouped: hasPositions(company), showOnShort: roles.some((role) => role.showOnShort), roles };
   });
   /**
