@@ -1,0 +1,70 @@
+<!--
+  One role's fields. `role` is a single-role company or one of a company's positions; see
+  role-editor.ts.
+-->
+<div class="grid">
+  <label>Position
+    <input type="text" value.bind="role.position & debounce:150" input.trigger="store.touch()">
+  </label>
+  <label>Start (YYYY-MM)
+    <input type="text" placeholder="2020-08" value.bind="role.startDate & debounce:150" input.trigger="store.touch()">
+  </label>
+  <label>End (YYYY-MM or Present)
+    <input type="text" placeholder="2022-11 or Present" value.bind="role.endDate & debounce:150" input.trigger="store.touch()">
+  </label>
+  <label class="wide">Website
+    <input type="url" value.bind="role.website & debounce:150" input.trigger="store.touch()">
+  </label>
+</div>
+
+<label class="block">Summary <span class="hint">markdown</span>
+  <textarea rows="4" value.bind="role.summary & debounce:150" input.trigger="store.touch()"></textarea>
+</label>
+
+<section class="sub">
+  <h4>Highlights <span class="hint">markdown, one per bullet</span></h4>
+  <!--
+    Repeats over an index range, not over the strings. Iterating the array itself
+    means every keystroke replaces the string at that index, the repeater treats
+    it as a changed item, and it destroys and rebuilds the textarea being typed
+    into -- which throws away the focus and the character. Iterating the length
+    keeps the view alive: assigning to `highlights[i]` is an index write, which
+    Aurelia does not observe, while add/remove/reorder go through push/splice and
+    do change the length, so the list still rebuilds when it should.
+  -->
+  <div class="highlight" repeat.for="i of role.highlights.length">
+    <textarea rows="2" value.bind="role.highlights[i] & debounce:150" input.trigger="store.touch()"></textarea>
+    <span class="row-tools">
+      <button type="button" title="Move up" click.trigger="moveHighlight(i, -1)" disabled.bind="i === 0">↑</button>
+      <button type="button" title="Move down" click.trigger="moveHighlight(i, 1)" disabled.bind="i === role.highlights.length - 1">↓</button>
+      <button type="button" class="danger" click.trigger="removeHighlight(i)">✕</button>
+    </span>
+  </div>
+  <button type="button" click.trigger="addHighlight()">Add highlight</button>
+</section>
+
+<section class="sub">
+  <h4>Skills <span class="hint">chosen from the skills list &mdash; a name that is not on it renders as nothing</span></h4>
+  <!--
+    These read `role.skills` directly rather than calling a view-model method.
+    A method call is only re-evaluated when its *arguments* change -- Aurelia does
+    not track what the method body reads -- so `hasSkill(role, name)` never
+    updated after a click. An array method with a lambda is observed against the
+    array itself, so toggling re-renders. The comparison stays case-insensitive
+    because the data is full of "Javascript"/"JavaScript" style mismatches.
+  -->
+  <div class="unknown" if.bind="role.skills.filter(n => !isKnown(n)).length">
+    <strong>Unresolved</strong>
+    <span class="hint">&mdash; not in the skills list, so the resume shows nothing for it. Click to remove.</span>
+    <button type="button" class="chip danger" repeat.for="name of role.skills.filter(n => !isKnown(n))"
+      click.trigger="removeSkill(name)" title="Remove">
+      ${name} ✕
+    </button>
+  </div>
+  <div class="chips">
+    <button type="button" class="chip ${role.skills.some(s => s.toLowerCase() === name.toLowerCase()) ? 'is-on' : ''}"
+      repeat.for="name of store.selectableSkillNames" click.trigger="toggleSkill(name)">
+      ${name}
+    </button>
+  </div>
+</section>

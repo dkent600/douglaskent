@@ -16,6 +16,22 @@ export type ILanguage = IResume["languages"][0];
 export type IProfile = IResume["basics"]["profiles"][0];
 export type ICitizenship = IResume["citizenship"][0];
 export type ICompany = IResume["work"][0];
+/**
+ * One role: a single-role company itself, or one element of a company's `positions`. Written
+ * out rather than inferred, because the type inferred from `resume.json` is a union of every
+ * entry's shape and marks every role field optional once one company holds `positions`.
+ */
+export interface IRole {
+  id: string;
+  position: string;
+  website?: string;
+  startDate: string;
+  endDate: string;
+  summary?: string;
+  highlights?: Array<string>;
+  skills?: Array<string>;
+  showOnShort?: boolean;
+}
 export type ISchool = IResume["education"][0];
 export type ITestimonial = IResume["references"][0];
 export type IAccomplishment = IResume["accomplishments"][0];

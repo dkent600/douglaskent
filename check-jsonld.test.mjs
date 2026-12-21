@@ -45,7 +45,14 @@ const single = (type) => {
  * the test and the plugin agree by arriving at the same answer independently rather than by
  * sharing a mistake.
  */
-const publishedEntries = () => (resume.work ?? []).filter((entry) => entry.showOnShort === true);
+const publishedEntries = () =>
+  (resume.work ?? [])
+    /**
+     * A company holding several `positions` is one role per position, each over the company's
+     * own fields. Written out here rather than taken from `resume-work.ts`, for the reason above.
+     */
+    .flatMap(({ positions, id, ...company }) => (Array.isArray(positions) ? positions.map((position) => ({ ...company, ...position })) : [{ id, ...company }]))
+    .filter((entry) => entry.showOnShort === true);
 
 before(async () => {
   const server = await createServer({ configFile: false, server: { middlewareMode: true }, appType: "custom" });

@@ -7,7 +7,7 @@
       "url": "https://www.douglaskent.com/",
       "name": "Douglas Kent — Applied AI & Blockchain Software Engineer",
       "description": "Applied AI and blockchain software engineer who builds products end to end, from LLM applications to Web3 platforms. Hands-on technical leader and mentor.",
-      "dateModified": "2026-12-19T00:00:00Z",
+      "dateModified": "2026-12-20T00:00:00Z",
       "mainEntity": {
         "@id": "https://www.douglaskent.com/#douglas-kent"
       },
@@ -403,7 +403,7 @@
       ],
       "author": {
         "@type": "Role",
-        "roleName": "Applied Blockchain Software Engineer & Architect",
+        "roleName": "Applied Blockchain Software Engineer & Architect (Web App)",
         "startDate": "2025-06",
         "endDate": "2025-09",
         "author": {
@@ -437,7 +437,7 @@
       ],
       "author": {
         "@type": "Role",
-        "roleName": "Applied Blockchain Software Engineer & Architect",
+        "roleName": "Applied Blockchain Software Engineer & Architect (REST API Service)",
         "startDate": "2025-06",
         "endDate": "2025-09",
         "author": {

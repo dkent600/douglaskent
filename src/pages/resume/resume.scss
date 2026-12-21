@@ -288,6 +288,28 @@ i.quality-bullet {
   margin-bottom: 1rem;
 }
 
+// A company holding several roles: named once, with its roles set in beneath it.
+// The roles, not the company, are kept from splitting across a printed page, because
+// two full roles together are often longer than what is left of one.
+.company-group-name {
+  @include highlight-text;
+}
+
+.company-grouped {
+  break-inside: auto;
+
+  .company-role {
+    border-left: 2px solid $green-200;
+    break-inside: avoid;
+    margin-left: 0.25rem;
+    padding-left: 0.75rem;
+  }
+
+  .company-role + .company-role {
+    margin-top: 1rem;
+  }
+}
+
 .company .separator {
   display: inline-block;
   margin-left: 0.5rem;

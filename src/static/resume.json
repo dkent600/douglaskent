@@ -1826,79 +1826,81 @@
       "showOnShort": true
     },
     {
-      "id": "hedo001x",
+      "id": "9g95rq71",
       "company": "Independent Project (Butterfly)",
-      "position": "Applied Blockchain Software Engineer & Architect",
       "remote": false,
-      "website": "https://github.com/dkent600/batch-take-profit",
-      "startDate": "2025-06",
-      "summary": "Designed and built a cryptocurrency portfolio management web app that executes scaled take-profit sales across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supported by the Butterfly Crypto portfolio management service.",
-      "endDate": "2025-09",
-      "highlights": [
-        "Does real-time price monitoring and balance tracking, tracking order history and status",
-        "Executes batch take-profit orders across multiple exchanges, with percentage-based or fixed-amount strategies",
-        "Internal architecture: MVVM SPA app frontend",
-        "Development process utilizing the AI coding assistant GitHub Copilot Chat in VS Code"
-      ],
-      "skills": [
-        "DeFi",
-        "TypeScript",
-        "Aurelia 2",
-        "MVVM",
-        "TailWind CSS",
-        "FluentUI Web Components",
-        "Vite",
-        "Axios",
-        "GitHub",
-        "Agent/AI-assisted Development",
-        "GitHub Copilot",
-        "Blockchain",
-        "Cryptocurrencies",
-        "End-to-End Product Ownership"
-      ],
       "personal": true,
-      "notable": true,
-      "showOnShort": true
-    },
-    {
-      "id": "l1rl4agb",
-      "company": "Independent Project (Butterfly)",
-      "position": "Applied Blockchain Software Engineer & Architect",
-      "remote": false,
-      "website": "https://github.com/dkent600/butterfly-services",
-      "startDate": "2025-06",
-      "summary": "Designed and built a REST API service supporting secure cryptocurrency exchange operations across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supports the Butterfly Crypto portfolio management web app.",
-      "endDate": "2025-09",
-      "highlights": [
-        "Provides comprehensive safety mechanisms, testing, dependency injection and production-ready integration",
-        "Layered, service-oriented code architecture",
-        "Development process utilizing the AI coding assistant GitHub Copilot Chat in VS Code",
-        "Fastify server providing Swagger/OpenAPI documentation",
-        "Node.js with TypeScript",
-        "TSyringe for clean dependency injection architecture for Node.js",
-        "Axios for exchange-API communications"
-      ],
-      "skills": [
-        "DeFi",
-        "GitHub Copilot",
-        "Node.js",
-        "TypeScript",
-        "Fastify",
-        "TSyringe",
-        "Vite",
-        "Axios",
-        "GitHub",
-        "Agent/AI-assisted Development",
-        "Blockchain",
-        "Cryptocurrencies",
-        "End-to-End Product Ownership",
-        "API Design",
-        "OpenAPI",
-        "Exchange API Integration"
-      ],
-      "personal": true,
-      "notable": true,
-      "showOnShort": true
+      "positions": [
+        {
+          "id": "hedo001x",
+          "position": "Applied Blockchain Software Engineer & Architect (Web App)",
+          "website": "https://github.com/dkent600/batch-take-profit",
+          "startDate": "2025-06",
+          "endDate": "2025-09",
+          "summary": "Designed and built a cryptocurrency portfolio management web app that executes scaled take-profit sales across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supported by the Butterfly Crypto portfolio management service.",
+          "highlights": [
+            "Does real-time price monitoring and balance tracking, tracking order history and status",
+            "Executes batch take-profit orders across multiple exchanges, with percentage-based or fixed-amount strategies",
+            "Internal architecture: MVVM SPA app frontend",
+            "Development process utilizing the AI coding assistant GitHub Copilot Chat in VS Code"
+          ],
+          "skills": [
+            "DeFi",
+            "TypeScript",
+            "Aurelia 2",
+            "MVVM",
+            "TailWind CSS",
+            "FluentUI Web Components",
+            "Vite",
+            "Axios",
+            "GitHub",
+            "Agent/AI-assisted Development",
+            "GitHub Copilot",
+            "Blockchain",
+            "Cryptocurrencies",
+            "End-to-End Product Ownership"
+          ],
+          "notable": true,
+          "showOnShort": true
+        },
+        {
+          "id": "l1rl4agb",
+          "position": "Applied Blockchain Software Engineer & Architect (REST API Service)",
+          "website": "https://github.com/dkent600/butterfly-services",
+          "startDate": "2025-06",
+          "endDate": "2025-09",
+          "summary": "Designed and built a REST API service supporting secure cryptocurrency exchange operations across multiple exchanges, owning design, architecture, implementation, and QA end to end. Supports the Butterfly Crypto portfolio management web app.",
+          "highlights": [
+            "Provides comprehensive safety mechanisms, testing, dependency injection and production-ready integration",
+            "Layered, service-oriented code architecture",
+            "Development process utilizing the AI coding assistant GitHub Copilot Chat in VS Code",
+            "Fastify server providing Swagger/OpenAPI documentation",
+            "Node.js with TypeScript",
+            "TSyringe for clean dependency injection architecture for Node.js",
+            "Axios for exchange-API communications"
+          ],
+          "skills": [
+            "DeFi",
+            "GitHub Copilot",
+            "Node.js",
+            "TypeScript",
+            "Fastify",
+            "TSyringe",
+            "Vite",
+            "Axios",
+            "GitHub",
+            "Agent/AI-assisted Development",
+            "Blockchain",
+            "Cryptocurrencies",
+            "End-to-End Product Ownership",
+            "API Design",
+            "OpenAPI",
+            "Exchange API Integration"
+          ],
+          "notable": true,
+          "showOnShort": true
+        }
+      ]
     },
     {
       "id": "2347xgkq",
