@@ -286,6 +286,10 @@ Highlights:
   hours, or languages
 - Controlled LLM cost with staged grading: code screens postings first, a
   small model grades the rest, and only promising ones go to a stronger model
+- Built human approval into an AI agent's workflow: grading that costs money,
+  or resetting instructions the user has edited, needs the user's yes first
+- Exposed the product's operations as 15 MCP tools, which Claude chooses among
+  to carry out what the user asks in chat
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
