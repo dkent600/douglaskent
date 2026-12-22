@@ -167,13 +167,11 @@ SKILLS AND TECHNOLOGIES
 
 AI
   Applied AI Development, Agent/AI-assisted Development, Large Language Models
-  (LLMs), Model Context Protocol (MCP), AI Agents, MCP Server Development, LLM
-  Pipeline Architecture, LLM Fact-Checking and Grounding, LLM Evaluation, LLM
-  Orchestration, Non-Deterministic System Validation, Human-in-the-Loop
-  Design, Prompt Engineering, De-identification, Responsible AI, Synthetic
-  Data Generation, Claude Code for VS Code, Claude, ChatGPT, GitHub Copilot,
-  LLM APIs, LLM Cost Optimization, LLM Tool Use, Structured Outputs, Prompt
-  Caching
+  (LLMs), Model Context Protocol (MCP), LLM Pipeline Architecture, LLM
+  Fact-Checking and Grounding, LLM Evaluation, LLM Orchestration,
+  Non-Deterministic System Validation, Human-in-the-Loop Design, Prompt
+  Engineering, De-identification, Responsible AI, Synthetic Data Generation,
+  Claude Code for VS Code, Claude, ChatGPT, GitHub Copilot, LLM APIs
 
 Engineering Practice & Leadership
   End-to-End Product Ownership, Technical Leadership, Software Project
@@ -192,17 +190,17 @@ Blockchain
 Website and Application Development
   dApp Development, Product Development, TypeScript, Web3, Wallets, Aurelia,
   AngularJS, React, SPA, Web Components, MVVM, API Design, SDK/Library Design,
-  Serverless Architecture, Systems Integration, OpenAPI, Exchange API
-  Integration, Notion API, Fastify, JavaScript, OAuth 2.0, TailWind CSS,
-  Axios, Node.js, Awilix, TSyringe, Vite, HTML, CSS, Custom (HTML) Elements,
-  Shadow DOM, HTML Templates, Data Binding, Observables, Pub/Sub Pattern,
-  RxJS, SASS, Responsive UIs, Service-Oriented Architecture (SOA), FluentUI
-  Web Components, Webpack, Rollup, C#, Markdown, XML, D3.js, Highcharts,
-  ASP.NET Core, MVC, WebApi, ASP.NET Identity, Razor, Ajax, jQuery, Bootstrap,
-  RequireJS, C++, Java, KnockoutJS, DurandalJs, ASP.NET, Enterprise Scale Web
-  Applications, Telerik, Bootstrap Material Design, XSLT, XML Schema
-  Definition (XSD), JSPM, SystemJS, WCF, WWF, Microsoft Extensibility
-  Framework (MEF), JDBC, JSP, Swing, CORBA, Flash SWF, Xerces
+  Systems Integration, OpenAPI, Exchange API Integration, Fastify, JavaScript,
+  OAuth 2.0, TailWind CSS, Axios, Node.js, Awilix, TSyringe, Vite, HTML, CSS,
+  Custom (HTML) Elements, Shadow DOM, HTML Templates, Data Binding,
+  Observables, Pub/Sub Pattern, RxJS, SASS, Responsive UIs, Service-Oriented
+  Architecture (SOA), FluentUI Web Components, Webpack, Rollup, C#, Markdown,
+  XML, D3.js, Highcharts, ASP.NET Core, MVC, WebApi, ASP.NET Identity, Razor,
+  Ajax, jQuery, Bootstrap, RequireJS, C++, Java, KnockoutJS, DurandalJs,
+  ASP.NET, Enterprise Scale Web Applications, Telerik, Bootstrap Material
+  Design, XSLT, XML Schema Definition (XSD), JSPM, SystemJS, WCF, WWF,
+  Microsoft Extensibility Framework (MEF), JDBC, JSP, Swing, CORBA, Flash SWF,
+  Xerces
 
 Software Languages
   TypeScript, Solidity, JavaScript, C#, C++, SQL, T-SQL
@@ -212,9 +210,9 @@ Markup Languages
   Templates, SASS, Markdown, Razor, ASP.NET
 
 Data Stores
-  IPFS, Ceramic, 3Box, JDBC, CORBA, Cloudflare D1, Drizzle ORM, Microsoft SQL
-  Server, SQL, T-SQL, Active-X Data Objects (ADO), LINQ, nHibernate, DB2,
-  Entity Framework, Entity Framework Core, Microsoft Enterprise Library
+  IPFS, Ceramic, 3Box, JDBC, CORBA, Microsoft SQL Server, SQL, T-SQL, Active-X
+  Data Objects (ADO), LINQ, nHibernate, DB2, Entity Framework, Entity
+  Framework Core, Microsoft Enterprise Library
 
 Module Bundling and Loading
   Vite, Webpack, Rollup, RequireJS, JSPM, SystemJS
@@ -250,7 +248,7 @@ Semantic Search Frameworks
   SQL Server Semantic Search
 
 Cloud Services
-  Cloudflare Workers, Serverless Architecture, Cloudflare D1, Microsoft Azure
+  Cloudflare Workers, Microsoft Azure
 
 Operating Systems
   Microsoft Windows
@@ -267,43 +265,34 @@ Independent Project (ConBria) | 10/2026 - Present
 https://conbria.ai
 
 Description:
-Designed and built a hosted, multi-user AI job-search assistant that people
-use by chatting with Claude, with results kept in their own Notion workspace.
-It scans job sources on a schedule, grades each posting against the person's
-profile and where they can legally work, researches employers, and drafts
-tailored resumes whose claims are checked against the person's own resume.
-Self-directed project: owned requirements, architecture, and QA, and directed
-a coding agent's implementation. Live and in active development.
+Designed and built a hosted, multi-user AI job-search assistant, used by
+chatting with Claude, that keeps its results in each user's own Notion
+workspace. It scans five job sources on a schedule, grades each posting
+against the user's profile and where they can legally work, researches
+employers, and drafts tailored resumes. Self-directed project: owned
+requirements, architecture, and QA, and directed a coding agent's
+implementation. Live and in active development.
 
 Highlights:
 - Designed the system in TypeScript on Cloudflare Workers, with an MCP server
   as its interface and 2,700+ automated tests passing, including
   property-based tests
 - Built fact-checking into resume drafting: code checks numbers, dates, and
-  names against the source resume, a separate LLM call checks that rewording
-  doesn't overstate a claim, and lines that still fail are removed or fall
-  back to the source resume's own wording
-- Controlled LLM cost with two-tier grading: a small model screens every
-  posting, and only promising ones go to a stronger model
-- Kept hard rules in code rather than prompts: the model reports what a
-  posting says, and code applies the person's limits on location, pay, hours,
-  and languages, and screens out likely scams
-- Protected user data: content stays in each person's own Notion, access
-  tokens are encrypted, and nothing is ever sent to an employer on their
-  behalf
-- Integrated five job sources (Himalayas, Jobicy, Greenhouse, Ashby, Lever)
-  behind one common interface
+  names against the source resume, a separate LLM call catches overstated
+  claims, and lines that still fail are removed or replaced with the source's
+  own wording
+- Kept hard rules in code rather than prompts: the model reads a posting, and
+  code rules it out if it fails the user's limits on location, pay, working
+  hours, or languages
+- Controlled LLM cost with staged grading: code screens postings first, a
+  small model grades the rest, and only promising ones go to a stronger model
 
 Skills / Technologies:
 Applied AI Development, End-to-End Product Ownership, Agent/AI-assisted
 Development, TypeScript, Large Language Models (LLMs), Model Context Protocol
-(MCP), AI Agents, MCP Server Development, LLM Pipeline Architecture, LLM
-Fact-Checking and Grounding, LLM Orchestration, Non-Deterministic System
-Validation, Human-in-the-Loop Design, Prompt Engineering, Claude, Cloudflare
-Workers, Domain Modeling, LLM APIs, LLM Cost Optimization, LLM Tool Use,
-Structured Outputs, Prompt Caching, Requirements Analysis, API Design,
-Serverless Architecture, Systems Integration, Notion API, OAuth 2.0, Node.js,
-Cloudflare D1, Property-Based Testing, Vitest, Drizzle ORM, Encryption
+(MCP), LLM Pipeline Architecture, LLM Fact-Checking and Grounding,
+Non-Deterministic System Validation, Prompt Engineering, Claude, Cloudflare
+Workers, LLM APIs, OAuth 2.0, Property-Based Testing
 
 
 Applied AI Software Engineer & Architect

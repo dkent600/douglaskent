@@ -175,56 +175,8 @@
       "url": "https://modelcontextprotocol.io/"
     },
     {
-      "name": "AI Agents",
-      "priority": 0.043,
-      "categories": [
-        "AI"
-      ],
-      "url": "https://www.anthropic.com/engineering/building-effective-agents"
-    },
-    {
-      "name": "MCP Server Development",
-      "priority": 0.044,
-      "categories": [
-        "AI"
-      ],
-      "url": "https://modelcontextprotocol.io/"
-    },
-    {
       "name": "LLM Fact-Checking and Grounding",
       "priority": 0.101,
-      "categories": [
-        "AI"
-      ],
-      "url": ""
-    },
-    {
-      "name": "LLM Cost Optimization",
-      "priority": 1.061,
-      "categories": [
-        "AI"
-      ],
-      "url": ""
-    },
-    {
-      "name": "LLM Tool Use",
-      "priority": 1.062,
-      "categories": [
-        "AI"
-      ],
-      "url": ""
-    },
-    {
-      "name": "Structured Outputs",
-      "priority": 1.063,
-      "categories": [
-        "AI"
-      ],
-      "url": ""
-    },
-    {
-      "name": "Prompt Caching",
-      "priority": 1.064,
       "categories": [
         "AI"
       ],
@@ -238,40 +190,6 @@
         "Website and Application Hosting"
       ],
       "url": "https://workers.cloudflare.com/"
-    },
-    {
-      "name": "Serverless Architecture",
-      "priority": 3.02,
-      "categories": [
-        "Website and Application Development",
-        "Cloud Services"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Serverless_computing"
-    },
-    {
-      "name": "Cloudflare D1",
-      "priority": 4.02,
-      "categories": [
-        "Data Stores",
-        "Cloud Services"
-      ],
-      "url": "https://developers.cloudflare.com/d1/"
-    },
-    {
-      "name": "Drizzle ORM",
-      "priority": 4.04,
-      "categories": [
-        "Data Stores"
-      ],
-      "url": "https://orm.drizzle.team/"
-    },
-    {
-      "name": "Notion API",
-      "priority": 3.03,
-      "categories": [
-        "Website and Application Development"
-      ],
-      "url": "https://developers.notion.com/"
     },
     {
       "name": "OAuth 2.0",
@@ -1898,50 +1816,29 @@
       "website": "https://conbria.ai",
       "startDate": "2026-10",
       "endDate": "present",
-      "summary": "Designed and built a hosted, multi-user AI job-search assistant that people use by chatting with Claude, with results kept in their own Notion workspace. It scans job sources on a schedule, grades each posting against the person's profile and where they can legally work, researches employers, and drafts tailored résumés whose claims are checked against the person's own résumé. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
+      "summary": "Designed and built a hosted, multi-user AI job-search assistant, used by chatting with Claude, that keeps its results in each user's own Notion workspace. It scans five job sources on a schedule, grades each posting against the user's profile and where they can legally work, researches employers, and drafts tailored résumés. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
       "highlights": [
         "Designed the system in TypeScript on Cloudflare Workers, with an MCP server as its interface and 2,700+ automated tests passing, including property-based tests",
-        "Built fact-checking into résumé drafting: code checks numbers, dates, and names against the source résumé, a separate LLM call checks that rewording doesn't overstate a claim, and lines that still fail are removed or fall back to the source résumé's own wording",
-        "Controlled LLM cost with two-tier grading: a small model screens every posting, and only promising ones go to a stronger model",
-        "Kept hard rules in code rather than prompts: the model reports what a posting says, and code applies the person's limits on location, pay, hours, and languages, and screens out likely scams",
-        "Protected user data: content stays in each person's own Notion, access tokens are encrypted, and nothing is ever sent to an employer on their behalf",
-        "Integrated five job sources (Himalayas, Jobicy, Greenhouse, Ashby, Lever) behind one common interface"
+        "Built fact-checking into résumé drafting: code checks numbers, dates, and names against the source résumé, a separate LLM call catches overstated claims, and lines that still fail are removed or replaced with the source's own wording",
+        "Kept hard rules in code rather than prompts: the model reads a posting, and code rules it out if it fails the user's limits on location, pay, working hours, or languages",
+        "Controlled LLM cost with staged grading: code screens postings first, a small model grades the rest, and only promising ones go to a stronger model"
       ],
       "skills": [
-        "Model Context Protocol (MCP)",
-        "AI Agents",
-        "MCP Server Development",
-        "LLM Fact-Checking and Grounding",
-        "LLM Cost Optimization",
-        "LLM Tool Use",
-        "Structured Outputs",
-        "Prompt Caching",
-        "Cloudflare Workers",
-        "Serverless Architecture",
-        "Cloudflare D1",
-        "Drizzle ORM",
-        "Notion API",
-        "OAuth 2.0",
-        "Property-Based Testing",
         "Applied AI Development",
-        "Large Language Models (LLMs)",
-        "LLM Pipeline Architecture",
-        "LLM Orchestration",
-        "LLM APIs",
-        "Prompt Engineering",
-        "Human-in-the-Loop Design",
-        "Non-Deterministic System Validation",
-        "Agent/AI-assisted Development",
-        "Claude",
         "End-to-End Product Ownership",
-        "Requirements Analysis",
-        "Domain Modeling",
-        "Systems Integration",
-        "API Design",
-        "Encryption",
+        "Agent/AI-assisted Development",
         "TypeScript",
-        "Node.js",
-        "Vitest"
+        "Large Language Models (LLMs)",
+        "Model Context Protocol (MCP)",
+        "LLM Pipeline Architecture",
+        "LLM Fact-Checking and Grounding",
+        "Non-Deterministic System Validation",
+        "Prompt Engineering",
+        "Claude",
+        "Cloudflare Workers",
+        "LLM APIs",
+        "OAuth 2.0",
+        "Property-Based Testing"
       ],
       "personal": true,
       "notable": true,
