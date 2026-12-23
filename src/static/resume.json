@@ -1823,7 +1823,7 @@
         "Kept hard rules in code rather than prompts: the model reads a posting, and code rules it out if it fails the user's limits on location, pay, working hours, or languages",
         "Controlled LLM cost with staged grading: code screens postings first, a small model grades the rest, and only promising ones go to a stronger model",
         "Exposed the product's operations as multiple MCP tools from which the AI agent chooses to carry out user requests in chat",
-        "Built human approval into the AI agent's workflow: several operations await the user's yes in chat, such as grading postings, which first shows its estimated cost"
+        "Built human approval into the AI agent's workflow: several operations await the user's approval in chat, such as grading postings, which first shows its estimated cost"
       ],
       "skills": [
         "Applied AI Development",
