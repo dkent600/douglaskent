@@ -1822,8 +1822,8 @@
         "Built fact-checking into résumé drafting: code checks numbers, dates, and names against the source résumé, a separate LLM call catches overstated claims, and lines that still fail are removed or replaced with the source's own wording",
         "Kept hard rules in code rather than prompts: the model reads a posting, and code rules it out if it fails the user's limits on location, pay, working hours, or languages",
         "Controlled LLM cost with staged grading: code screens postings first, a small model grades the rest, and only promising ones go to a stronger model",
-        "Built human approval into an AI agent's workflow: grading requested in chat shows its estimated cost and waits for the user's yes, and resetting instructions the user has edited also needs a yes",
-        "Exposed the product's operations as 15 MCP tools, which Claude chooses among to carry out what the user asks in chat"
+        "Exposed the product's operations as multiple MCP tools from which the AI agent chooses to carry out user requests in chat",
+        "Built human approval into the AI agent's workflow: several operations await the user's yes in chat, such as grading postings, which first shows its estimated cost"
       ],
       "skills": [
         "Applied AI Development",
