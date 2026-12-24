@@ -267,11 +267,11 @@ https://conbria.ai
 Description:
 Designed and built a hosted, multi-user AI job-search assistant, used by
 chatting with Claude, that keeps its results in each user's own Notion
-workspace. It scans five job sources on a schedule, grades each posting
-against the user's profile and where they can legally work, researches
-employers, and drafts tailored resumes. Self-directed project: owned
-requirements, architecture, and QA, and directed a coding agent's
-implementation. Live and in active development.
+workspace, which serves as a user interface. It scans five job sources on a
+schedule, grades each posting against the user's profile and where they can
+legally work, researches employers, and drafts tailored resumes. Self-directed
+project: owned requirements, architecture, and QA, and directed a coding
+agent's implementation. Live and in active development.
 
 Highlights:
 - Designed the system in TypeScript on Cloudflare Workers, with an MCP server
@@ -286,7 +286,7 @@ Highlights:
   hours, or languages
 - Controlled LLM cost with staged grading: code screens postings first, a
   small model grades the rest, and only promising ones go to a stronger model
-- Exposed the product's operations as multiple MCP tools from which the AI
+- Exposed the application's operations as multiple MCP tools from which the AI
   agent chooses to carry out user requests in chat
 - Built human approval into the AI agent's workflow: several operations await
   the user's approval in chat, such as grading postings, which first shows its
