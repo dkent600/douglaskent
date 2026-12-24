@@ -1816,13 +1816,13 @@
       "website": "https://conbria.ai",
       "startDate": "2026-10",
       "endDate": "present",
-      "summary": "Designed and built a hosted, multi-user AI job-search assistant, used by chatting with Claude, that keeps its results in each user's own Notion workspace. It scans five job sources on a schedule, grades each posting against the user's profile and where they can legally work, researches employers, and drafts tailored résumés. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
+      "summary": "Designed and built a hosted, multi-user AI job-search assistant, used by chatting with Claude, that keeps its results in each user's own Notion workspace, which serves as a user interface. It scans five job sources on a schedule, grades each posting against the user's profile and where they can legally work, researches employers, and drafts tailored résumés. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
       "highlights": [
         "Designed the system in TypeScript on Cloudflare Workers, with an MCP server as its interface and 2,700+ automated tests passing, including property-based tests",
         "Built fact-checking into résumé drafting: code checks numbers, dates, and names against the source résumé, a separate LLM call catches overstated claims, and lines that still fail are removed or replaced with the source's own wording",
         "Kept hard rules in code rather than prompts: the model reads a posting, and code rules it out if it fails the user's limits on location, pay, working hours, or languages",
         "Controlled LLM cost with staged grading: code screens postings first, a small model grades the rest, and only promising ones go to a stronger model",
-        "Exposed the product's operations as multiple MCP tools from which the AI agent chooses to carry out user requests in chat",
+        "Exposed the application's operations as multiple MCP tools from which the AI agent chooses to carry out user requests in chat",
         "Built human approval into the AI agent's workflow: several operations await the user's approval in chat, such as grading postings, which first shows its estimated cost"
       ],
       "skills": [
