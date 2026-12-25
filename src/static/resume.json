@@ -284,16 +284,32 @@
       "url": "https://chatgpt.com/"
     },
     {
-      "name": "Claude",
+      "name": "Claude AI",
       "priority": 0.13,
       "categories": [
         "AI"
       ],
-      "url": "https://claude.ai/"
+      "url": "https://claude.com/"
+    },
+    {
+      "name": "Claude Code",
+      "priority": 0.1301,
+      "categories": [
+        "AI"
+      ],
+      "url": "https://claude.com/product/claude-code"
+    },
+    {
+      "name": "Gemini",
+      "priority": 0.1302,
+      "categories": [
+        "AI"
+      ],
+      "url": "https://gemini.google/about/"
     },
     {
       "name": "Claude Code for VS Code",
-      "priority": 0.119,
+      "priority": 0.141,
       "categories": [
         "AI"
       ],
@@ -1837,7 +1853,9 @@
         "LLM Fact-Checking and Grounding",
         "Non-Deterministic System Validation",
         "Prompt Engineering",
-        "Claude",
+        "Claude AI",
+        "Claude Code",
+        "ChatGPT",
         "Cloudflare Workers",
         "LLM APIs",
         "OAuth 2.0",
@@ -1875,9 +1893,10 @@
         "NPM",
         "HTML",
         "Fastify",
-        "ChatGPT",
+        "Claude AI",
         "Claude Code for VS Code",
-        "Claude",
+        "ChatGPT",
+        "Gemini",
         "Axios",
         "Vitest",
         "Awilix",
