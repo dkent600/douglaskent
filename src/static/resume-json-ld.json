@@ -346,7 +346,7 @@
       "@id": "https://conbria.ai",
       "url": "https://conbria.ai",
       "name": "Independent Project (ConBria)",
-      "description": "Designed and built a hosted, multi-user AI job-search assistant, used by chatting with Claude, that keeps its results in each user's own Notion workspace, which serves as a user interface. It scans five job sources on a schedule, grades each posting against the user's profile and where they can legally work, researches employers, and drafts tailored résumés. Self-directed project: owned requirements, architecture, and QA, and directed a coding agent's implementation. Live and in active development.",
+      "description": "Designed and built a hosted, multi-user AI job-search assistant, used by chatting with Claude. It keeps its results in each user's own Notion workspace, which serves as a user interface. It scans multiple job sources on a schedule, grades each posting against the user's profile, researches employers, and drafts tailored résumés. A self-directed project.",
       "keywords": [
         "Applied AI Development",
         "End-to-End Product Ownership",
