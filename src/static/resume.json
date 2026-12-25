@@ -284,7 +284,7 @@
       "url": "https://chatgpt.com/"
     },
     {
-      "name": "Claude AI",
+      "name": "Claude",
       "priority": 0.13,
       "categories": [
         "AI"
@@ -1857,7 +1857,7 @@
         "LLM Fact-Checking and Grounding",
         "Non-Deterministic System Validation",
         "Prompt Engineering",
-        "Claude AI",
+        "Claude",
         "Claude Code",
         "ChatGPT",
         "Cloudflare Workers",
@@ -1889,7 +1889,7 @@
         "Directed a coding agent's implementation, had design decisions challenged by an independent review model, and personally resolved every disagreement"
       ],
       "skills": [
-        "Claude AI",
+        "Claude",
         "Claude Code for VS Code",
         "ChatGPT",
         "Gemini",
