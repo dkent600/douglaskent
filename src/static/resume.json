@@ -1549,12 +1549,15 @@
       "url": "https://en.wikipedia.org/wiki/Microsoft_Visual_Studio"
     },
     {
-      "name": "Visual Studio Code",
+      "name": "VS Code",
       "priority": 4,
       "categories": [
         "Development Tools"
       ],
-      "url": "https://code.visualstudio.com"
+      "url": "https://code.visualstudio.com",
+      "aliases": [
+        "Visual Studio Code"
+      ]
     },
     {
       "name": "NPM",
@@ -1846,6 +1849,7 @@
         "Applied AI Development",
         "End-to-End Product Ownership",
         "Agent/AI-assisted Development",
+        "VS Code",
         "TypeScript",
         "Large Language Models (LLMs)",
         "Model Context Protocol (MCP)",
@@ -1885,18 +1889,18 @@
         "Directed a coding agent's implementation, had design decisions challenged by an independent review model, and personally resolved every disagreement"
       ],
       "skills": [
+        "Claude AI",
+        "Claude Code for VS Code",
+        "ChatGPT",
+        "Gemini",
+        "VS Code",
         "TypeScript",
-        "Visual Studio Code",
         "Aurelia 2",
         "Vite",
         "Node.js",
         "NPM",
         "HTML",
         "Fastify",
-        "Claude AI",
-        "Claude Code for VS Code",
-        "ChatGPT",
-        "Gemini",
         "Axios",
         "Vitest",
         "Awilix",
@@ -2021,6 +2025,7 @@
         "Defender",
         "ReFi",
         "DeFi",
+        "VS Code",
         "TypeScript",
         "JavaScript",
         "Solidity",
@@ -2069,6 +2074,7 @@
         "Web3",
         "ReFi",
         "DeFi",
+        "VS Code",
         "TypeScript",
         "JavaScript",
         "Solidity",
@@ -2134,6 +2140,7 @@
         "DAO Development",
         "DAO Governance Systems",
         "Web3",
+        "VS Code",
         "TypeScript",
         "JavaScript",
         "Solidity",
