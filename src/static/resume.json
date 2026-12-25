@@ -73,7 +73,7 @@
       "showOnShort": true
     },
     {
-      "text": "In an enterprise website environment at Revionics, I saved a project in jeopardy of missing its deadline. I took the counter-intuitive and risky step of dropping the assisting team from 7 to 3, but it enabled us to meet our deadline.",
+      "text": "In an enterprise website environment at Revionics, I saved a project in jeopardy of missing its deadline. I took the counter-intuitive and risky step of reducing the supporting team from 7 to 3, but it enabled us to meet our deadline.",
       "showOnShort": true
     },
     {
@@ -2252,7 +2252,7 @@
       "highlights": [
         "In daily scrums, coordinated and helped train a team of seven developers located in India.  Training was primarily on Agile, development processes, and in the standards of code development quality upheld at Revionics",
         "Led a team of three developers in India in the architecture and development of a web GUI for managing security rights in the Revionics web application.  Responsible for the entire architecture, quality of the result, coordination of the entire team, and timely delivery.  Did half the coding myself",
-        "Saved the security rights project, in jeopardy of missing its deadline, by dropping the size of the assisting team from 7 to 3 (sad but necessary)",
+        "Saved the security rights project, in jeopardy of missing its deadline, by reducing the size of the supporting team from 7 to 3 (sad but necessary)",
         "Helped port a complex web GUI from ASP.NET to MVC.NET 3.0.  Designed the server-side architecture for the team.  Wrote most of the server-side code and assisted with client-side",
         "Developed an unobtrusive framework for logging web application activity using dependency injection and API interception using Unity and a plugin architecture using the Managed Extensibility Framework (MEF)",
         "Designed, developed and prototyped a reusable/extensible framework for writing SpecFlow integration tests using Unity, Moq and VSTest.  The prototype was written against Selenium to drive automated GUI tests"
