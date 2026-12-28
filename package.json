@@ -57,7 +57,7 @@
     "eslint-plugin-import": "latest",
     "eslint-plugin-prettier": "latest",
     "eslint-plugin-simple-import-sort": "latest",
-    "eslint-plugin-unused-imports": "^3.0.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
     "htmlhint": "^1.1.4",
     "jszip": "^3.10.2",
     "playwright": "^1.66.1",
