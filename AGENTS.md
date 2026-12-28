@@ -1,6 +1,6 @@
 # douglaskent
 
-Data-driven resume site. Aurelia 2 (`2.0.0-rc.2`) + Vite 7 SPA in TypeScript,
+Data-driven resume site. Aurelia 2 (`2.0.0-rc.2`) + Vite 8 SPA in TypeScript,
 deployed to IIS over FTP.
 
 ## How it fits together

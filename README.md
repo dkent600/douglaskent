@@ -8,7 +8,7 @@ This project was bootstrapped by [aurelia/new](https://github.com/aurelia/new), 
 
 ## Prerequisites
 
-Node `^20.19.0 || >=22.12.0`, as required by Vite 7.
+Node `^20.19.0 || >=22.12.0`, as required by Vite 8.
 
 ## Scripts
 
