@@ -31,6 +31,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # Matches the Node major version in use; change it together with node-version
+      # in .github/workflows/dependency-audit.yml.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the pinned action commits in .github/workflows current.
   - package-ecosystem: github-actions
