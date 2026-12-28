@@ -1,0 +1,49 @@
+name: Dependency audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Daily, 5:20 am Costa Rica (11:20 UTC): new advisories appear without a push.
+    - cron: "20 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to commits, because a tag can be moved. Dependabot updates them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # Exactly what the lockfile says, without running packages' install scripts.
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Verify registry signatures
+        run: npm audit signatures
+
+      - name: Audit packages that ship to the site (blocks on high or critical)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Audit build tools (report only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+      # Shows whether a Dependabot pull request is safe to merge.
+      - name: Typecheck, build and test
+        if: ${{ !cancelled() }}
+        run: |
+          npm run typecheck
+          npm run build
+          npm test

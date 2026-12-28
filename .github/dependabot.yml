@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:40"
+      timezone: America/Costa_Rica
+    open-pull-requests-limit: 5
+    # Wait a week before proposing a new release: most hijacked npm packages are
+    # caught within days. Security updates are not subject to this delay.
+    cooldown:
+      default-days: 7
+    groups:
+      # The Aurelia packages are pinned to one exact version and must move together.
+      aurelia:
+        patterns:
+          - aurelia
+          - "@aurelia/*"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Major versions this project deliberately stays behind on.
+      # bootstrap-material-design needs Bootstrap 4; .eslintrc.cjs needs ESLint 8.
+      - dependency-name: bootstrap
+        update-types: ["version-update:semver-major"]
+      - dependency-name: jquery
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+
+  # Keeps the pinned action commits in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
