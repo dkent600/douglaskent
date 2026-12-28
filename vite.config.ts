@@ -37,6 +37,12 @@ const rawHtml = () => {
 
 export default defineConfig(({ mode }) => ({
   build: {
+    /**
+     * Vite 8 minifies CSS with Lightning CSS by default, which rejects selectors in the
+     * bootstrap-material-design stylesheet that follow a pseudo-element with a combinator.
+     * esbuild accepts them. It is an optional peer of Vite 8, hence the direct dependency.
+     */
+    cssMinify: "esbuild",
     rollupOptions: {
       output: {
         /**
@@ -77,7 +83,7 @@ export default defineConfig(({ mode }) => ({
       ignored: ["**/linkedin.draft.json", "**/linkedin.draft.json.bak", "**/linkedin.state.json", "**/linkedin.draft.json.tmp", "**/linkedin.state.json.tmp"],
     },
   },
-  esbuild: {
+  oxc: {
     target: "es2022",
   },
   plugins: [
@@ -104,7 +110,7 @@ export default defineConfig(({ mode }) => ({
       filename: "stats.html",
       /**
        * visualizer's types bind to the hoisted rollup 3 (pulled in transitively by
-       * @rollup/pluginutils and @rollup/plugin-inject); Vite 7 carries its own rollup 4.
+       * @rollup/pluginutils and @rollup/plugin-inject); Vite 8 bundles with rolldown.
        * Same plugin shape, different type trees.
        */
     }) as PluginOption,
