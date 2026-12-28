@@ -44,7 +44,7 @@
     "@aurelia/vite-plugin": "2.0.0-rc.2",
     "@types/bootstrap": "^3.3.36",
     "@types/jquery": "^3.2.13",
-    "@types/node": "^22.20.1",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "latest",
     "@typescript-eslint/parser": "latest",
     "autoprefixer": "^10.7.1",
