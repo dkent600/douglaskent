@@ -8,7 +8,7 @@ This project was bootstrapped by [aurelia/new](https://github.com/aurelia/new), 
 
 ## Prerequisites
 
-Node `^20.19.0 || >=22.12.0`, as required by Vite 8.
+Node `^20.19.0 || >=22.12.0`, as required by Vite 8. `npm run lint` needs `^22.22.2 || ^24.15.0 || >=26.0.0`, for Stylelint.
 
 ## Scripts
 
@@ -20,7 +20,7 @@ Node `^20.19.0 || >=22.12.0`, as required by Vite 8.
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the built `dist/` to check it before deploying |
 | `npm run typecheck` | `tsc --noEmit`, using the TypeScript version this project pins |
-| `npm run lint` | eslint, htmlhint and sass-lint (`lint:js`, `lint:html`, `lint:css` individually) |
+| `npm run lint` | eslint, htmlhint and stylelint (`lint:js`, `lint:html`, `lint:css` individually) |
 | `npm run lint:js.fix` | eslint with `--fix` |
 | `npm test` | `node --test`, Node's built-in runner, over `check-jsonld.test.mjs`. One test reads `dist/index.html`, so build first |
 | `npm run prerender:create` | Capture a JavaScript-free copy of the resume into `index-prerender.html` (see below) |

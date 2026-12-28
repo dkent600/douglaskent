@@ -103,7 +103,7 @@ npm start          # dev server, opens browser
 npm run admin      # dev server at /admin
 npm run build      # production build
 npm run typecheck  # tsc --noEmit
-npm run lint       # eslint + htmlhint + sass-lint
+npm run lint       # eslint + htmlhint + stylelint
 npm test           # node --test: JSON-LD checks
 npm run prerender  # capture + splice the snapshot into dist/; run after build
 npm run release    # build + prerender + deploy (deploys: see Deployment)
